@@ -1,0 +1,1431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MOBVERSE — Explore Beyond Smartphones</title>
+<meta name="description" content="Discover premium smartphones in India. Shop Apple, Samsung, OnePlus, Nothing & more at MOBVERSE." />
+<meta property="og:title" content="MOBVERSE — Explore Beyond Smartphones" />
+<meta property="og:description" content="Premium Indian smartphone store. Find your next icon." />
+<meta property="og:type" content="website" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+:root{
+  --bg:#08090D; --bg2:#11121A; --glass:rgba(255,255,255,0.06);
+  --primary:#9B7BFF; --secondary:#78E6E2; --text:#F5F5F7;
+  --muted:rgba(245,245,247,0.6); --border:rgba(255,255,255,0.09);
+  --radius:18px; --shadow:0 20px 60px rgba(0,0,0,0.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:'Space Grotesk',sans-serif;letter-spacing:-0.02em}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+img{max-width:100%;display:block}
+input,select,textarea{font-family:inherit;background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--text);padding:12px 14px;border-radius:12px;width:100%;outline:none;transition:.2s}
+input:focus,select:focus,textarea:focus{border-color:var(--primary);background:rgba(155,123,255,0.06)}
+::placeholder{color:rgba(245,245,247,0.35)}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-thumb{background:rgba(155,123,255,.4);border-radius:10px}
+
+/* Loader */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:24px;transition:opacity .6s ease}
+#loader.done{opacity:0;pointer-events:none}
+.loader-logo{font-family:'Space Grotesk';font-size:clamp(28px,6vw,48px);font-weight:700;background:linear-gradient(120deg,#9B7BFF,#78E6E2);-webkit-background-clip:text;background-clip:text;color:transparent;letter-spacing:.15em}
+.loader-bar{width:200px;height:2px;background:rgba(255,255,255,0.1);border-radius:2px;overflow:hidden}
+.loader-bar span{display:block;height:100%;width:0;background:linear-gradient(90deg,#9B7BFF,#78E6E2);animation:load 1.8s ease forwards}
+@keyframes load{to{width:100%}}
+
+/* Navbar */
+header.nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:18px clamp(16px,4vw,48px);display:flex;align-items:center;justify-content:space-between;transition:all .4s ease;backdrop-filter:blur(0px)}
+header.nav.scrolled{background:rgba(8,9,13,0.75);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:12px clamp(16px,4vw,48px)}
+.logo{font-family:'Space Grotesk';font-weight:700;font-size:22px;letter-spacing:.12em;background:linear-gradient(120deg,#F5F5F7,#9B7BFF);-webkit-background-clip:text;background-clip:text;color:transparent;display:flex;align-items:center;gap:8px}
+.logo::before{content:'';width:8px;height:8px;background:linear-gradient(135deg,#9B7BFF,#78E6E2);border-radius:50%;box-shadow:0 0 16px #9B7BFF}
+nav.links{display:flex;gap:32px;font-size:14px}
+nav.links a{color:var(--muted);transition:.2s;position:relative}
+nav.links a:hover{color:var(--text)}
+nav.links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:1px;background:var(--primary);transition:.3s}
+nav.links a:hover::after{width:100%}
+.nav-actions{display:flex;gap:12px;align-items:center}
+.icon-btn{width:40px;height:40px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--glass);border:1px solid var(--border);transition:.25s;position:relative}
+.icon-btn:hover{background:rgba(155,123,255,0.15);border-color:var(--primary);transform:translateY(-2px)}
+.icon-btn svg{width:18px;height:18px}
+.badge{position:absolute;top:-4px;right:-4px;background:linear-gradient(135deg,#9B7BFF,#78E6E2);color:#08090D;font-size:10px;font-weight:700;min-width:18px;height:18px;border-radius:9px;display:flex;align-items:center;justify-content:center;padding:0 5px}
+.burger{display:none}
+
+/* Mobile nav */
+@media(max-width:880px){
+  nav.links{display:none;position:absolute;top:100%;left:0;right:0;background:rgba(8,9,13,0.98);backdrop-filter:blur(20px);flex-direction:column;padding:24px;gap:20px;border-bottom:1px solid var(--border)}
+  nav.links.open{display:flex}
+  .burger{display:flex}
+}
+
+/* Hero */
+.hero{min-height:100vh;display:flex;align-items:center;padding:120px clamp(16px,4vw,48px) 60px;position:relative;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;max-width:1400px;margin:0 auto;width:100%}
+.hero-glow{position:absolute;width:600px;height:600px;border-radius:50%;filter:blur(120px);opacity:.4;pointer-events:none}
+.hero-glow.g1{background:#9B7BFF;top:-100px;left:-200px;animation:float 12s ease-in-out infinite}
+.hero-glow.g2{background:#78E6E2;bottom:-100px;right:-150px;animation:float 15s ease-in-out infinite reverse}
+@keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:100px;background:var(--glass);border:1px solid var(--border);font-size:13px;color:var(--muted);margin-bottom:24px}
+.hero-eyebrow .dot{width:6px;height:6px;background:var(--secondary);border-radius:50%;box-shadow:0 0 10px var(--secondary);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.hero h1{font-size:clamp(42px,7vw,88px);line-height:1.02;font-weight:700;margin-bottom:24px}
+.hero h1 .grad{background:linear-gradient(120deg,#9B7BFF 0%,#78E6E2 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:clamp(15px,1.4vw,19px);color:var(--muted);max-width:520px;line-height:1.7;margin-bottom:36px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border-radius:100px;font-weight:600;font-size:15px;transition:.3s;cursor:pointer;border:none}
+.btn-primary{background:linear-gradient(135deg,#9B7BFF,#7B5CD6);color:#fff;box-shadow:0 10px 40px rgba(155,123,255,.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 15px 50px rgba(155,123,255,.5)}
+.btn-ghost{background:var(--glass);border:1px solid var(--border);color:var(--text)}
+.btn-ghost:hover{background:rgba(255,255,255,0.1);border-color:var(--primary)}
+.btn svg{width:16px;height:16px}
+.hero-visual{position:relative;height:520px;display:flex;align-items:center;justify-content:center}
+.phone-float{position:absolute;width:220px;border-radius:28px;background:var(--bg2);border:1px solid var(--border);box-shadow:var(--shadow);overflow:hidden;transition:.6s cubic-bezier(.2,.8,.2,1)}
+.phone-float img{width:100%;height:100%;object-fit:cover;aspect-ratio:9/19}
+.phone-float.p1{transform:rotate(-8deg) translate(-80px,-30px);z-index:2}
+.phone-float.p2{transform:rotate(4deg) translate(70px,10px);z-index:3}
+.phone-float.p3{transform:rotate(12deg) translate(-20px,120px);z-index:1;opacity:.7;width:180px}
+.hero-visual:hover .p1{transform:rotate(-10deg) translate(-100px,-40px)}
+.hero-visual:hover .p2{transform:rotate(6deg) translate(90px,0)}
+.scroll-indicator{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--muted);font-size:11px;letter-spacing:.2em;text-transform:uppercase}
+.scroll-indicator .line{width:1px;height:40px;background:linear-gradient(to bottom,var(--primary),transparent);animation:scrollLine 2s ease infinite}
+@keyframes scrollLine{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+@media(max-width:880px){
+  .hero-grid{grid-template-columns:1fr;gap:40px;text-align:center}
+  .hero p{margin-left:auto;margin-right:auto}
+  .hero-cta{justify-content:center}
+  .hero-visual{height:340px}
+  .phone-float{width:150px}
+  .phone-float.p3{display:none}
+  .hero-eyebrow{margin-left:auto;margin-right:auto}
+}
+
+/* Sections */
+section{padding:clamp(60px,8vw,120px) clamp(16px,4vw,48px);position:relative}
+.section-inner{max-width:1400px;margin:0 auto}
+.section-head{text-align:center;margin-bottom:56px}
+.section-head .tag{display:inline-block;padding:6px 14px;border-radius:100px;background:rgba(155,123,255,.12);border:1px solid rgba(155,123,255,.3);color:var(--primary);font-size:12px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:16px;font-weight:600}
+.section-head h2{font-size:clamp(30px,4vw,52px);margin-bottom:14px}
+.section-head h2 .grad{background:linear-gradient(120deg,#9B7BFF,#78E6E2);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head p{color:var(--muted);max-width:600px;margin:0 auto;font-size:16px;line-height:1.6}
+
+/* Product grid */
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:24px}
+.p-card{background:linear-gradient(160deg,rgba(255,255,255,.04),rgba(255,255,255,.01));border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;position:relative;transition:.4s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d;display:flex;flex-direction:column}
+.p-card::before{content:'';position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(155,123,255,.12),transparent 40%);opacity:0;transition:opacity .4s;pointer-events:none;z-index:1}
+.p-card:hover::before{opacity:1}
+.p-card:hover{transform:translateY(-6px);border-color:rgba(155,123,255,.4);box-shadow:0 25px 60px rgba(0,0,0,.5),0 0 0 1px rgba(155,123,255,.15)}
+.p-img{position:relative;aspect-ratio:1;background:radial-gradient(circle at 50% 40%,rgba(155,123,255,.15),transparent 70%);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:24px}
+.p-img img{width:100%;height:100%;object-fit:contain;transition:.6s cubic-bezier(.2,.8,.2,1);filter:drop-shadow(0 20px 30px rgba(0,0,0,.4))}
+.p-card:hover .p-img img{transform:scale(1.08) rotate(-2deg)}
+.p-badges{position:absolute;top:14px;left:14px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.p-badge{font-size:10px;font-weight:700;padding:5px 10px;border-radius:100px;letter-spacing:.05em;text-transform:uppercase;backdrop-filter:blur(10px)}
+.p-badge.disc{background:linear-gradient(135deg,#9B7BFF,#78E6E2);color:#08090D}
+.p-badge.featured{background:rgba(120,230,226,.2);color:var(--secondary);border:1px solid rgba(120,230,226,.4)}
+.p-badge.oos{background:rgba(255,80,80,.2);color:#ff6060;border:1px solid rgba(255,80,80,.4)}
+.wish-btn{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:50%;background:rgba(8,9,13,.7);backdrop-filter:blur(10px);border:1px solid var(--border);display:flex;align-items:center;justify-content:center;z-index:2;transition:.25s}
+.wish-btn:hover{background:rgba(255,255,255,.1);transform:scale(1.1)}
+.wish-btn.active{background:rgba(255,80,150,.15);border-color:rgba(255,80,150,.5)}
+.wish-btn svg{width:16px;height:16px;transition:.25s}
+.wish-btn.active svg{fill:#ff5080;stroke:#ff5080;animation:heartPop .4s}
+@keyframes heartPop{0%{transform:scale(1)}50%{transform:scale(1.3)}100%{transform:scale(1)}}
+.p-info{padding:18px 18px 20px;display:flex;flex-direction:column;gap:8px;flex:1;position:relative;z-index:2}
+.p-brand{font-size:11px;letter-spacing:.15em;text-transform:uppercase;color:var(--primary);font-weight:600}
+.p-name{font-family:'Space Grotesk';font-size:16px;font-weight:600;line-height:1.3}
+.p-specs{font-size:12px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap;margin:2px 0 4px}
+.p-specs span{padding:3px 8px;background:rgba(255,255,255,.04);border-radius:6px;border:1px solid var(--border);font-size:11px}
+.p-price{display:flex;align-items:baseline;gap:10px;margin:6px 0 10px;flex-wrap:wrap}
+.p-price .now{font-size:19px;font-weight:700;font-family:'Space Grotesk'}
+.p-price .was{font-size:13px;color:var(--muted);text-decoration:line-through}
+.p-actions{display:flex;gap:8px;margin-top:auto}
+.p-actions button{padding:10px;border-radius:10px;font-size:12px;font-weight:600;transition:.2s;display:flex;align-items:center;justify-content:center;gap:6px;flex:1}
+.p-actions .add{background:var(--glass);border:1px solid var(--border);color:var(--text)}
+.p-actions .add:hover{background:rgba(155,123,255,.15);border-color:var(--primary)}
+.p-actions .buy{background:linear-gradient(135deg,#9B7BFF,#7B5CD6);color:#fff;box-shadow:0 6px 20px rgba(155,123,255,.3)}
+.p-actions .buy:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(155,123,255,.5)}
+.p-actions svg{width:14px;height:14px}
+
+/* Why us */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.feat{padding:32px 24px;background:linear-gradient(160deg,rgba(255,255,255,.04),transparent);border:1px solid var(--border);border-radius:var(--radius);transition:.3s;position:relative;overflow:hidden}
+.feat::after{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:linear-gradient(90deg,transparent,var(--primary),transparent);opacity:0;transition:.3s}
+.feat:hover::after{opacity:1}
+.feat:hover{transform:translateY(-4px);border-color:rgba(155,123,255,.3)}
+.feat-icon{width:52px;height:52px;border-radius:14px;background:rgba(155,123,255,.12);border:1px solid rgba(155,123,255,.25);display:flex;align-items:center;justify-content:center;margin-bottom:18px;color:var(--primary)}
+.feat-icon svg{width:24px;height:24px}
+.feat h3{font-size:18px;margin-bottom:8px}
+.feat p{color:var(--muted);font-size:14px;line-height:1.6}
+
+/* Newsletter */
+.newsletter{padding:60px 40px;background:linear-gradient(135deg,rgba(155,123,255,.15),rgba(120,230,226,.08));border:1px solid rgba(155,123,255,.25);border-radius:24px;text-align:center;max-width:800px;margin:0 auto;position:relative;overflow:hidden}
+.newsletter::before{content:'';position:absolute;top:-50%;left:-50%;width:200%;height:200%;background:radial-gradient(circle,rgba(155,123,255,.15),transparent 40%);animation:rotate 20s linear infinite;pointer-events:none}
+@keyframes rotate{to{transform:rotate(360deg)}}
+.newsletter h3{font-size:clamp(24px,3vw,36px);margin-bottom:12px;position:relative}
+.newsletter p{color:var(--muted);margin-bottom:24px;position:relative}
+.newsletter form{display:flex;gap:10px;max-width:460px;margin:0 auto;position:relative;flex-wrap:wrap}
+.newsletter input{flex:1;min-width:180px}
+.newsletter button{padding:12px 24px;white-space:nowrap}
+
+/* Footer */
+footer{padding:60px clamp(16px,4vw,48px) 30px;border-top:1px solid var(--border);background:var(--bg2)}
+.foot-grid{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;margin-bottom:40px}
+.foot-grid h4{font-size:14px;margin-bottom:16px;color:var(--text)}
+.foot-grid ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.foot-grid ul a{color:var(--muted);font-size:14px;transition:.2s}
+.foot-grid ul a:hover{color:var(--primary)}
+.foot-brand p{color:var(--muted);font-size:14px;line-height:1.7;margin-top:14px;max-width:300px}
+.foot-bottom{max-width:1400px;margin:0 auto;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;color:var(--muted);font-size:13px;flex-wrap:wrap;gap:12px}
+@media(max-width:768px){.foot-grid{grid-template-columns:1fr 1fr}}
+
+/* Modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.75);backdrop-filter:blur(8px);z-index:5000;display:none;align-items:center;justify-content:center;padding:20px;opacity:0;transition:.3s}
+.modal-backdrop.show{display:flex;opacity:1}
+.modal{background:linear-gradient(160deg,#13141d,#0c0d13);border:1px solid var(--border);border-radius:24px;max-width:440px;width:100%;padding:32px;position:relative;animation:modalIn .4s cubic-bezier(.2,.8,.2,1);max-height:90vh;overflow-y:auto}
+@keyframes modalIn{from{transform:scale(.95) translateY(20px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.modal-close{position:absolute;top:16px;right:16px;width:32px;height:32px;border-radius:50%;background:var(--glass);display:flex;align-items:center;justify-content:center;border:1px solid var(--border)}
+.modal-close:hover{background:rgba(255,255,255,.1)}
+.modal h3{font-size:24px;margin-bottom:8px}
+.modal .sub{color:var(--muted);font-size:14px;margin-bottom:22px}
+.modal form{display:flex;flex-direction:column;gap:14px}
+.modal label{font-size:12px;color:var(--muted);margin-bottom:4px;display:block}
+.modal .field{display:flex;flex-direction:column}
+.modal button[type=submit]{margin-top:6px;padding:14px;width:100%}
+.modal .privacy{font-size:11px;color:var(--muted);text-align:center;margin-top:8px;line-height:1.5}
+.modal .test-note{background:rgba(120,230,226,.1);border:1px solid rgba(120,230,226,.3);color:var(--secondary);padding:10px 14px;border-radius:10px;font-size:12px;margin-bottom:14px;line-height:1.5}
+
+/* Cart drawer */
+.drawer-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);z-index:4000;opacity:0;pointer-events:none;transition:.3s}
+.drawer-backdrop.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--bg2);border-left:1px solid var(--border);z-index:4001;transform:translateX(100%);transition:.4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column;box-shadow:-30px 0 80px rgba(0,0,0,.5)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{padding:22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
+.drawer-head h3{font-size:20px}
+.drawer-body{flex:1;overflow-y:auto;padding:16px 22px}
+.drawer-foot{padding:22px;border-top:1px solid var(--border);display:flex;flex-direction:column;gap:12px}
+.cart-empty{text-align:center;padding:60px 20px;color:var(--muted)}
+.cart-empty svg{width:60px;height:60px;margin:0 auto 16px;opacity:.4}
+.cart-item{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--border)}
+.cart-item img{width:72px;height:72px;object-fit:contain;background:rgba(255,255,255,.03);border-radius:10px;padding:6px}
+.cart-item .ci-name{font-size:14px;font-weight:600;margin-bottom:4px}
+.cart-item .ci-price{font-size:13px;color:var(--primary);font-weight:600}
+.qty{display:inline-flex;align-items:center;gap:8px;background:var(--glass);border:1px solid var(--border);border-radius:100px;padding:3px;margin-top:6px}
+.qty button{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.05);display:flex;align-items:center;justify-content:center;font-size:14px}
+.qty button:hover{background:var(--primary)}
+.qty span{min-width:24px;text-align:center;font-size:13px;font-weight:600}
+.ci-remove{color:#ff6060;font-size:12px;padding:4px;align-self:flex-start}
+.row-between{display:flex;justify-content:space-between;font-size:14px;padding:6px 0;color:var(--muted)}
+.row-between.total{color:var(--text);font-size:18px;font-weight:700;padding-top:14px;border-top:1px solid var(--border);margin-top:8px}
+.empty-page{text-align:center;padding:80px 20px;color:var(--muted)}
+
+/* Checkout view */
+.view{display:none}
+.view.active{display:block}
+.checkout-wrap{max-width:900px;margin:0 auto;padding:120px 20px 60px}
+.checkout-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:32px}
+@media(max-width:800px){.checkout-grid{grid-template-columns:1fr}}
+.co-card{background:var(--bg2);border:1px solid var(--border);border-radius:18px;padding:26px}
+.co-card h3{font-size:18px;margin-bottom:18px;display:flex;align-items:center;gap:10px}
+.co-card h3 svg{width:18px;height:18px;color:var(--primary)}
+.co-form{display:grid;gap:14px}
+.co-form .field{display:flex;flex-direction:column}
+.co-form label{font-size:12px;color:var(--muted);margin-bottom:4px}
+.co-form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:500px){.co-form .row{grid-template-columns:1fr}}
+.summary-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--border);font-size:13px}
+.summary-item img{width:48px;height:48px;object-fit:contain;background:rgba(255,255,255,.03);border-radius:8px;padding:4px}
+.summary-item .si-info{flex:1}
+.summary-item .si-name{font-weight:600;margin-bottom:2px}
+.summary-item .si-price{color:var(--muted);font-size:12px}
+.order-success{text-align:center;padding:60px 20px;max-width:600px;margin:0 auto}
+.order-success .check{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,rgba(155,123,255,.2),rgba(120,230,226,.2));border:2px solid var(--primary);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;animation:heartPop .6s}
+.order-success .check svg{width:40px;height:40px;color:var(--primary);stroke-width:3}
+.order-ref{font-family:monospace;font-size:15px;background:var(--glass);border:1px solid var(--border);padding:10px 20px;border-radius:100px;display:inline-block;margin:14px 0;letter-spacing:.05em}
+.wa-btn{background:linear-gradient(135deg,#25D366,#128C7E);color:#fff;display:inline-flex;align-items:center;gap:10px;padding:14px 26px;border-radius:100px;font-weight:600;transition:.2s;margin:8px}
+.wa-btn:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(37,211,102,.4)}
+
+/* Admin */
+.admin-gate{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:40px 20px;background:radial-gradient(circle at 50% 0%,rgba(155,123,255,.1),transparent 50%)}
+.admin-card{width:100%;max-width:440px;background:var(--bg2);border:1px solid var(--border);border-radius:24px;padding:36px}
+.admin-card h2{font-size:26px;margin-bottom:8px}
+.admin-card .sub{color:var(--muted);font-size:14px;margin-bottom:26px}
+.admin-form{display:flex;flex-direction:column;gap:14px}
+.admin-wrap{display:grid;grid-template-columns:240px 1fr;min-height:100vh}
+@media(max-width:800px){.admin-wrap{grid-template-columns:1fr}.admin-side{display:none}}
+.admin-side{background:var(--bg2);border-right:1px solid var(--border);padding:24px 16px;display:flex;flex-direction:column;gap:8px}
+.admin-side .logo{margin-bottom:20px;font-size:18px}
+.admin-nav{display:flex;flex-direction:column;gap:4px}
+.admin-nav button{text-align:left;padding:12px 14px;border-radius:10px;font-size:14px;color:var(--muted);transition:.2s;display:flex;align-items:center;gap:10px}
+.admin-nav button svg{width:16px;height:16px}
+.admin-nav button:hover{background:rgba(255,255,255,.04);color:var(--text)}
+.admin-nav button.active{background:rgba(155,123,255,.15);color:var(--primary)}
+.admin-main{padding:28px;overflow-y:auto;max-height:100vh}
+.admin-main h1{font-size:28px;margin-bottom:6px}
+.admin-main .lead{color:var(--muted);font-size:14px;margin-bottom:24px}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;margin-bottom:28px}
+.stat{background:linear-gradient(160deg,rgba(255,255,255,.04),transparent);border:1px solid var(--border);border-radius:14px;padding:18px}
+.stat .lbl{font-size:11px;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
+.stat .val{font-size:26px;font-weight:700;font-family:'Space Grotesk'}
+.stat .val.warn{color:#ffa050}
+.data-table{width:100%;border-collapse:collapse;font-size:13px}
+.data-table th{text-align:left;padding:10px 12px;color:var(--muted);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--border)}
+.data-table td{padding:12px;border-bottom:1px solid var(--border)}
+.data-table tr:hover{background:rgba(255,255,255,.02)}
+.pill{padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;text-transform:capitalize}
+.pill.published,.pill.delivered,.pill.confirmed{background:rgba(120,230,226,.15);color:var(--secondary)}
+.pill.draft,.pill.requested{background:rgba(255,160,80,.15);color:#ffa050}
+.pill.out_of_stock,.pill.cancelled{background:rgba(255,80,80,.15);color:#ff6060}
+.pill.shipped{background:rgba(155,123,255,.15);color:var(--primary)}
+.pill.paid{background:rgba(120,230,226,.15);color:var(--secondary)}
+.pill.pending{background:rgba(255,160,80,.15);color:#ffa050}
+.admin-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:600px){.admin-form-grid{grid-template-columns:1fr}}
+.admin-form-grid .full{grid-column:1/-1}
+.admin-form-grid label{font-size:12px;color:var(--muted);margin-bottom:4px;display:block}
+.admin-form-grid .field{display:flex;flex-direction:column}
+.admin-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn-sm{padding:8px 14px;border-radius:8px;font-size:12px;font-weight:600}
+.btn-danger{background:rgba(255,80,80,.15);color:#ff6060;border:1px solid rgba(255,80,80,.3)}
+.btn-danger:hover{background:rgba(255,80,80,.25)}
+.btn-ok{background:rgba(120,230,226,.15);color:var(--secondary);border:1px solid rgba(120,230,226,.3)}
+.btn-ok:hover{background:rgba(120,230,226,.25)}
+
+/* Toast */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(100px);background:linear-gradient(135deg,#9B7BFF,#7B5CD6);color:#fff;padding:14px 24px;border-radius:100px;font-weight:600;font-size:14px;z-index:9999;transition:.4s cubic-bezier(.2,.8,.2,1);box-shadow:0 10px 40px rgba(155,123,255,.5);opacity:0;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+
+/* Search bar */
+.search-wrap{position:relative;flex:1;max-width:400px;margin:0 20px}
+.search-wrap svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--muted)}
+.search-wrap input{padding-left:40px}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:24px;align-items:center}
+.filters select{width:auto;min-width:140px;padding:10px 14px;font-size:13px}
+.filters .clear{font-size:12px;color:var(--muted);padding:8px 14px;border-radius:100px;border:1px solid var(--border)}
+.filters .clear:hover{color:#ff6060;border-color:rgba(255,80,80,.4)}
+@media(max-width:700px){.search-wrap{margin:10px 0;max-width:none;order:3;width:100%}header.nav{flex-wrap:wrap}}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}}
+
+/* Page views */
+#app-view{min-height:100vh}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader"><div class="loader-logo">MOBVERSE</div><div class="loader-bar"><span></span></div></div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- NAV -->
+<header class="nav" id="nav">
+  <a href="#" class="logo" onclick="showShop();return false">MOBVERSE</a>
+  <nav class="links" id="navLinks">
+    <a href="#featured" onclick="closeMobileNav()">Featured</a>
+    <a href="#trending" onclick="closeMobileNav()">Trending</a>
+    <a href="#collections" onclick="closeMobileNav()">Collections</a>
+    <a href="#why" onclick="closeMobileNav()">Why Us</a>
+  </nav>
+  <div class="search-wrap"><i data-lucide="search"></i><input id="searchInput" type="search" placeholder="Search phones, brands, specs…" oninput="renderProducts()"/></div>
+  <div class="nav-actions">
+    <button class="icon-btn" onclick="openWishlist()" title="Wishlist">
+      <i data-lucide="heart"></i><span class="badge" id="wishBadge" style="display:none">0</span>
+    </button>
+    <button class="icon-btn" onclick="openCart()" title="Cart">
+      <i data-lucide="shopping-bag"></i><span class="badge" id="cartBadge" style="display:none">0</span>
+    </button>
+    <button class="icon-btn" onclick="showAuth(null)" title="Account" id="accountBtn">
+      <i data-lucide="user"></i>
+    </button>
+    <button class="icon-btn burger" onclick="document.getElementById('navLinks').classList.toggle('open')">
+      <i data-lucide="menu"></i>
+    </button>
+  </div>
+</header>
+
+<!-- SHOP VIEW -->
+<main id="app-view">
+
+<section class="hero" id="hero">
+  <div class="hero-glow g1"></div>
+  <div class="hero-glow g2"></div>
+  <div class="hero-grid">
+    <div>
+      <span class="hero-eyebrow"><span class="dot"></span> Trusted by 50,000+ Indians</span>
+      <h1>Find Your<br><span class="grad">Next Icon.</span></h1>
+      <p>Discover your next smartphone. Explore the latest technology, compare specifications and shop with confidence.</p>
+      <div class="hero-cta">
+        <button class="btn btn-primary" onclick="document.getElementById('featured').scrollIntoView({behavior:'smooth'})">
+          <i data-lucide="zap"></i> Explore Phones
+        </button>
+        <button class="btn btn-ghost" onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'})">
+          <i data-lucide="play-circle"></i> Why MOBVERSE
+        </button>
+      </div>
+    </div>
+    <div class="hero-visual" id="heroVisual">
+      <div class="phone-float p1"><img src="" alt="" id="hf1"/></div>
+      <div class="phone-float p2"><img src="" alt="" id="hf2"/></div>
+      <div class="phone-float p3"><img src="" alt="" id="hf3"/></div>
+    </div>
+  </div>
+  <div class="scroll-indicator"><span>Scroll</span><div class="line"></div></div>
+</section>
+
+<section id="featured">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="tag">Featured</span>
+      <h2>Curated <span class="grad">Icons</span></h2>
+      <p>Handpicked premium smartphones for the discerning buyer.</p>
+    </div>
+    <div class="filters">
+      <select id="filterBrand" onchange="renderProducts()"><option value="">All Brands</option></select>
+      <select id="filterCat" onchange="renderProducts()">
+        <option value="">All Categories</option>
+        <option value="flagship">Flagship</option>
+        <option value="budget">Budget</option>
+        <option value="camera">Camera</option>
+        <option value="gaming">Gaming</option>
+        <option value="trending">Trending</option>
+      </select>
+      <select id="filterSort" onchange="renderProducts()">
+        <option value="new">New Arrivals</option>
+        <option value="low">Price: Low → High</option>
+        <option value="high">Price: High → Low</option>
+        <option value="disc">Best Discount</option>
+      </select>
+      <select id="filterPrice" onchange="renderProducts()">
+        <option value="">Any Price</option>
+        <option value="0-15000">Under ₹15,000</option>
+        <option value="15000-30000">₹15,000 – ₹30,000</option>
+        <option value="30000-60000">₹30,000 – ₹60,000</option>
+        <option value="60000-999999">₹60,000+</option>
+      </select>
+      <button class="clear" onclick="clearFilters()">Clear All</button>
+    </div>
+    <div class="products" id="productGrid"></div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="section-inner">
+    <div class="section-head">
+      <span class="tag">Why MOBVERSE</span>
+      <h2>Built for <span class="grad">India</span></h2>
+      <p>Premium service, honest pricing, real support.</p>
+    </div>
+    <div class="features">
+      <div class="feat"><div class="feat-icon"><i data-lucide="shield-check"></i></div><h3>100% Genuine</h3><p>Every device sourced from authorized channels with full warranty.</p></div>
+      <div class="feat"><div class="feat-icon"><i data-lucide="truck"></i></div><h3>Free Delivery</h3><p>Pan-India shipping, typically delivered in 2–4 business days.</p></div>
+      <div class="feat"><div class="feat-icon"><i data-lucide="message-circle"></i></div><h3>WhatsApp Orders</h3><p>Prefer to order on chat? Talk to a real human instantly.</p></div>
+      <div class="feat"><div class="feat-icon"><i data-lucide="badge-indian-rupee"></i></div><h3>Best Prices</h3><p>Transparent INR pricing, no hidden charges, ever.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="section-inner">
+    <div class="newsletter">
+      <h3>Get <span style="background:linear-gradient(120deg,#9B7BFF,#78E6E2);-webkit-background-clip:text;background-clip:text;color:transparent">early access</span> to drops</h3>
+      <p>Launch alerts, exclusive discounts, and insider reviews — straight to your inbox.</p>
+      <form onsubmit="subscribeNews(event)">
+        <input type="email" placeholder="you@example.com" required/>
+        <button class="btn btn-primary" type="submit">Subscribe</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <div class="logo">MOBVERSE</div>
+      <p>Explore beyond smartphones. India's premium destination for the devices that define you.</p>
+    </div>
+    <div><h4>Shop</h4><ul><li><a href="#featured">Featured</a></li><li><a href="#collections">Collections</a></li><li><a href="#">New Arrivals</a></li><li><a href="#">Deals</a></li></ul></div>
+    <div><h4>Support</h4><ul><li><a href="#">Contact</a></li><li><a href="#">FAQs</a></li><li><a href="#">Warranty</a></li><li><a href="#">Returns</a></li></ul></div>
+    <div><h4>Legal</h4><ul><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li><li><a href="#">Cookies</a></li></ul></div>
+  </div>
+  <div class="foot-bottom">
+    <span>© 2025 MOBVERSE. All rights reserved.</span>
+    <span>Made in India 🇮🇳</span>
+  </div>
+</footer>
+
+<!-- AUTH MODAL -->
+<div class="modal-backdrop" id="authModal" onclick="if(event.target===this)closeAuth()">
+  <div class="modal">
+    <button class="modal-close" onclick="closeAuth()"><i data-lucide="x"></i></button>
+    <h3>Welcome to MOBVERSE</h3>
+    <p class="sub">Sign in to continue your shopping experience.</p>
+    <div class="test-note" id="devNote">🧪 Test mode active — no real OTP is sent. Any 10-digit Indian number + a 6-digit OTP will sign you in.</div>
+    <form id="authForm" onsubmit="handleAuth(event)">
+      <div class="field"><label>Full Name</label><input id="aName" placeholder="Your name" required minlength="2"/></div>
+      <div class="field"><label>Mobile Number (+91)</label><input id="aPhone" placeholder="10-digit mobile" required pattern="[6-9][0-9]{9}" title="10-digit Indian number starting 6-9"/></div>
+      <div class="field"><label>Email</label><input id="aEmail" type="email" placeholder="you@example.com" required/></div>
+      <div class="field" id="otpField" style="display:none"><label>OTP (test: 123456)</label><input id="aOtp" placeholder="6-digit code" maxlength="6"/></div>
+      <button class="btn btn-primary" type="submit" id="authSubmitBtn">Continue</button>
+      <p class="privacy">By continuing you agree to our Privacy Policy. We never share your data.</p>
+    </form>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div class="drawer-backdrop" id="cartBackdrop" onclick="closeCart()"></div>
+<div class="drawer" id="cartDrawer">
+  <div class="drawer-head">
+    <h3>Your Cart</h3>
+    <button class="icon-btn" onclick="closeCart()"><i data-lucide="x"></i></button>
+  </div>
+  <div class="drawer-body" id="cartBody"></div>
+  <div class="drawer-foot" id="cartFoot"></div>
+</div>
+
+<!-- CHECKOUT VIEW -->
+<div class="view" id="checkoutView">
+  <div class="checkout-wrap">
+    <h1 style="font-size:32px;margin-bottom:8px">Checkout</h1>
+    <p style="color:var(--muted);margin-bottom:28px">Review your order and add delivery details.</p>
+    <div class="checkout-grid">
+      <div class="co-card">
+        <h3><i data-lucide="user"></i> Customer Details</h3>
+        <div class="co-form">
+          <div class="field"><label>Full Name *</label><input id="coName" required/></div>
+          <div class="row">
+            <div class="field"><label>Mobile (+91) *</label><input id="coPhone" pattern="[6-9][0-9]{9}" placeholder="10-digit" required/></div>
+            <div class="field"><label>Email *</label><input id="coEmail" type="email" required/></div>
+          </div>
+        </div>
+        <h3 style="margin-top:24px"><i data-lucide="map-pin"></i> Delivery Address</h3>
+        <div class="co-form">
+          <div class="field"><label>House / Flat *</label><input id="coHouse" required/></div>
+          <div class="field"><label>Street / Locality *</label><input id="coStreet" required/></div>
+          <div class="field"><label>Area</label><input id="coArea"/></div>
+          <div class="row">
+            <div class="field"><label>City *</label><input id="coCity" required/></div>
+            <div class="field"><label>State *</label><input id="coState" required/></div>
+          </div>
+          <div class="row">
+            <div class="field"><label>PIN Code *</label><input id="coPin" pattern="[0-9]{6}" placeholder="6-digit" required/></div>
+            <div class="field"><label>Landmark</label><input id="coLandmark"/></div>
+          </div>
+        </div>
+        <h3 style="margin-top:24px"><i data-lucide="wallet"></i> Payment</h3>
+        <div class="co-form">
+          <div class="field"><label>Method</label>
+            <select id="coPay"><option value="COD">Cash on Delivery</option><option value="WHATSAPP">Order via WhatsApp</option></select>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="co-card">
+          <h3><i data-lucide="shopping-bag"></i> Order Summary</h3>
+          <div id="coSummary"></div>
+          <div style="margin-top:16px">
+            <div class="row-between"><span>Subtotal</span><span id="coSub">₹0</span></div>
+            <div class="row-between"><span>Delivery</span><span style="color:var(--secondary)">FREE</span></div>
+            <div class="row-between total"><span>Total</span><span id="coTotal">₹0</span></div>
+          </div>
+          <button class="btn btn-primary" style="width:100%;margin-top:16px" onclick="placeOrder()">
+            <i data-lucide="check"></i> Place Order
+          </button>
+          <button class="wa-btn" style="width:100%;margin-top:10px;justify-content:center" onclick="whatsappCheckout()">
+            <i data-lucide="message-circle"></i> WhatsApp Order
+          </button>
+          <button class="btn btn-ghost" style="width:100%;margin-top:10px" onclick="showShop()">← Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ORDER SUCCESS VIEW -->
+<div class="view" id="successView">
+  <div class="checkout-wrap">
+    <div class="order-success">
+      <div class="check"><i data-lucide="check"></i></div>
+      <h1 style="font-size:30px;margin-bottom:10px">Order Request Received!</h1>
+      <p style="color:var(--muted);margin-bottom:20px">Your order has been saved. Our team will contact you to confirm it.</p>
+      <div class="order-ref" id="orderRefOut">REF</div>
+      <p style="color:var(--muted);font-size:13px;margin-bottom:24px">Order is a REQUEST awaiting admin confirmation. No payment has been collected.</p>
+      <button class="wa-btn" onclick="resendWhatsapp()"><i data-lucide="message-circle"></i> Send on WhatsApp</button>
+      <br><br>
+      <button class="btn btn-ghost" onclick="showShop()">← Continue Shopping</button>
+    </div>
+  </div>
+</div>
+
+<!-- WISHLIST VIEW -->
+<div class="view" id="wishlistView">
+  <div class="checkout-wrap">
+    <h1 style="font-size:32px;margin-bottom:8px">Your Wishlist</h1>
+    <p style="color:var(--muted);margin-bottom:28px">Devices you're keeping an eye on.</p>
+    <div class="products" id="wishlistGrid"></div>
+  </div>
+</div>
+
+<!-- ADMIN GATE (Step 1: access code) -->
+<div class="view" id="adminGateView">
+  <div class="admin-gate">
+    <div class="admin-card">
+      <div class="logo" style="margin-bottom:20px">MOBVERSE · VAULT</div>
+      <h2>Restricted Access</h2>
+      <p class="sub">Enter the access code to continue.</p>
+      <form class="admin-form" onsubmit="adminGateSubmit(event)">
+        <div class="field"><label>Access Code</label><input id="gateCode" type="password" required/></div>
+        <button class="btn btn-primary" type="submit">Verify</button>
+        <p style="font-size:11px;color:var(--muted);text-align:center">Default test code: <code>mobverse-vault-2025</code></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN (Step 2) -->
+<div class="view" id="adminLoginView">
+  <div class="admin-gate">
+    <div class="admin-card">
+      <div class="logo" style="margin-bottom:20px">MOBVERSE · ADMIN</div>
+      <h2>Administrator Login</h2>
+      <p class="sub">Step 2 of 2. Sign in to access the dashboard.</p>
+      <form class="admin-form" onsubmit="adminLoginSubmit(event)">
+        <div class="field"><label>Admin Email</label><input id="admEmail" type="email" required/></div>
+        <div class="field"><label>Password</label><input id="admPass" type="password" required/></div>
+        <button class="btn btn-primary" type="submit">Sign In</button>
+        <p style="font-size:11px;color:var(--muted);text-align:center">Default test: <code>admin@mobverse.in</code> / <code>Mobverse@2025</code></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN DASHBOARD -->
+<div class="view" id="adminView">
+  <div class="admin-wrap">
+    <aside class="admin-side">
+      <div class="logo">MOBVERSE · ADMIN</div>
+      <nav class="admin-nav">
+        <button data-tab="dash" onclick="adminTab('dash')" class="active"><i data-lucide="layout-dashboard"></i> Dashboard</button>
+        <button data-tab="products" onclick="adminTab('products')"><i data-lucide="smartphone"></i> Products</button>
+        <button data-tab="orders" onclick="adminTab('orders')"><i data-lucide="package"></i> Orders</button>
+        <button data-tab="customers" onclick="adminTab('customers')"><i data-lucide="users"></i> Customers</button>
+      </nav>
+      <div style="margin-top:auto">
+        <button class="admin-nav" style="width:100%" onclick="adminLogout()"><i data-lucide="log-out"></i> Log Out</button>
+        <button class="admin-nav" style="width:100%" onclick="showShop()"><i data-lucide="arrow-left"></i> Back to Shop</button>
+      </div>
+    </aside>
+    <main class="admin-main" id="adminMain"></main>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   MOBVERSE — single-file demo (client-side only)
+   NOTE: This is a demo/prototype. Do NOT use for real payments
+   or store real PII. For production, deploy the Node.js backend.
+============================================================ */
+
+/* ---------- PRODUCT SEED DATA (approximate INR, Feb 2025) ---------- */
+const SEED_PRODUCTS = [
+  {sku:"IP15PM-256",brand:"Apple",modelName:"iPhone 15 Pro Max 256GB",slug:"iphone-15-pro-max-256gb",description:"Titanium flagship with A17 Pro chip, 5x telephoto, Action Button.",images:["https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15-pro-max.jpg"],sellingPrice:149900,originalPrice:159900,processor:"Apple A17 Pro",ram:"8GB",storage:"256GB",displaySize:"6.7\"",displayTech:"Super Retina XDR OLED",refreshRate:"120Hz",rearCamera:"48MP+12MP+12MP",frontCamera:"12MP",battery:"4441mAh",charging:"27W",os:"iOS 17",colors:["Natural","Blue","White","Black"],category:"flagship",stock:12,status:"published",featured:true},
+  {sku:"S24U-256",brand:"Samsung",modelName:"Galaxy S24 Ultra 256GB",slug:"galaxy-s24-ultra-256gb",description:"Titanium flagship, S Pen, Galaxy AI, 200MP camera.",images:["https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-s24-ultra-5g.jpg"],sellingPrice:129999,originalPrice:139999,processor:"Snapdragon 8 Gen 3",ram:"12GB",storage:"256GB",displaySize:"6.8\"",displayTech:"Dynamic AMOLED 2X",refreshRate:"120Hz",rearCamera:"200MP+50MP+12MP+10MP",frontCamera:"12MP",battery:"5000mAh",charging:"45W",os:"Android 14 / One UI 6.1",colors:["Titanium Gray","Titanium Black","Titanium Violet"],category:"flagship",stock:18,status:"published",featured:true},
+  {sku:"OP12-256",brand:"OnePlus",modelName:"OnePlus 12 256GB",slug:"oneplus-12-256gb",description:"Hasselblad camera, 100W SuperVOOC, 2K ProXDR display.",images:["https://fdn2.gsmarena.com/vv/bigpic/oneplus-12-new.jpg"],sellingPrice:64999,originalPrice:69999,processor:"Snapdragon 8 Gen 3",ram:"12GB",storage:"256GB",displaySize:"6.82\"",displayTech:"LTPO AMOLED",refreshRate:"120Hz",rearCamera:"50MP+48MP+64MP",frontCamera:"32MP",battery:"5400mAh",charging:"100W",os:"Android 14 / OxygenOS 14",colors:["Silky Black","Flowy Emerald"],category:"flagship",stock:22,status:"published",featured:true},
+  {sku:"PX8P-128",brand:"Google",modelName:"Pixel 8 Pro 128GB",slug:"pixel-8-pro-128gb",description:"Tensor G3, best-in-class AI camera, 7 years of updates.",images:["https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8-pro.jpg"],sellingPrice:99999,originalPrice:109999,processor:"Google Tensor G3",ram:"12GB",storage:"128GB",displaySize:"6.7\"",displayTech:"LTPO OLED",refreshRate:"120Hz",rearCamera:"50MP+48MP+48MP",frontCamera:"10.5MP",battery:"5050mAh",charging:"30W",os:"Android 14",colors:["Obsidian","Porcelain","Bay"],category:"camera",stock:15,status:"published",featured:true},
+  {sku:"NOT2A-256",brand:"Nothing",modelName:"Nothing Phone (2a) 256GB",slug:"nothing-phone-2a-256gb",description:"Transparent design, Glyph interface, Dimensity 7200 Pro.",images:["https://fdn2.gsmarena.com/vv/bigpic/nothing-phone-2a.jpg"],sellingPrice:29999,originalPrice:32999,processor:"Dimensity 7200 Pro",ram:"12GB",storage:"256GB",displaySize:"6.7\"",displayTech:"AMOLED",refreshRate:"120Hz",rearCamera:"50MP+50MP",frontCamera:"32MP",battery:"5000mAh",charging:"45W",os:"Android 14 / Nothing OS 2.5",colors:["Black","White","Milk"],category:"budget",stock:40,status:"published",featured:true},
+  {sku:"IP15-128",brand:"Apple",modelName:"iPhone 15 128GB",slug:"iphone-15-128gb",description:"Dynamic Island, 48MP camera, USB-C, A16 Bionic.",images:["https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-15.jpg"],sellingPrice:69999,originalPrice:79900,processor:"Apple A16 Bionic",ram:"6GB",storage:"128GB",displaySize:"6.1\"",displayTech:"Super Retina XDR OLED",refreshRate:"60Hz",rearCamera:"48MP+12MP",frontCamera:"12MP",battery:"3349mAh",charging:"20W",os:"iOS 17",colors:["Pink","Yellow","Green","Blue","Black"],category:"flagship",stock:25,status:"published",featured:true},
+  {sku:"13R-256",brand:"OnePlus",modelName:"OnePlus 12R 256GB",slug:"oneplus-12r-256gb",description:"Flagship killer with Snapdragon 8 Gen 2 and 5500mAh battery.",images:["https://fdn2.gsmarena.com/vv/bigpic/oneplus-12r.jpg"],sellingPrice:39999,originalPrice:45999,processor:"Snapdragon 8 Gen 2",ram:"8GB",storage:"256GB",displaySize:"6.78\"",displayTech:"LTPO AMOLED",refreshRate:"120Hz",rearCamera:"50MP+8MP+2MP",frontCamera:"16MP",battery:"5500mAh",charging:"100W",os:"Android 14 / OxygenOS 14",colors:["Iron Gray","Cool Blue"],category:"flagship",stock:30,status:"published",featured:false},
+  {sku:"R12P-256",brand:"Redmi",modelName:"Redmi Note 13 Pro 256GB",slug:"redmi-note-13-pro-256gb",description:"200MP camera, 120Hz AMOLED, 67W turbo charge.",images:["https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-note-13-pro-5g-.jpg"],sellingPrice:24999,originalPrice:29999,processor:"Snapdragon 7s Gen 2",ram:"8GB",storage:"256GB",displaySize:"6.67\"",displayTech:"AMOLED",refreshRate:"120Hz",rearCamera:"200MP+8MP+2MP",frontCamera:"16MP",battery:"5100mAh",charging:"67W",os:"Android 13 / MIUI 14",colors:["Midnight Black","Arctic White","Ocean Teal"],category:"budget",stock:55,status:"published",featured:false},
+  {sku:"POCOX6P-256",brand:"POCO",modelName:"POCO X6 Pro 256GB",slug:"poco-x6-pro-256gb",description:"Dimensity 8300 Ultra, 67W charge, 120Hz AMOLED.",images:["https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-x6-pro-.jpg"],sellingPrice:22999,originalPrice:26999,processor:"Dimensity 8300 Ultra",ram:"8GB",storage:"256GB",displaySize:"6.67\"",displayTech:"AMOLED",refreshRate:"120Hz",rearCamera:"64MP+8MP+2MP",frontCamera:"16MP",battery:"5000mAh",charging:"67W",os:"Android 14 / HyperOS",colors:["Yellow","Black","Blue"],category:"gaming",stock:60,status:"published",featured:false},
+  {sku:"IQOO12-256",brand:"iQOO",modelName:"iQOO 12 256GB",slug:"iqoo-12-256gb",description:"Snapdragon 8 Gen 3, 144Hz, dedicated gaming chip.",images:["https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-12.jpg"],sellingPrice:52999,originalPrice:57999,processor:"Snapdragon 8 Gen 3",ram:"12GB",storage:"256GB",displaySize:"6.78\"",displayTech:"LTPO AMOLED",refreshRate:"144Hz",rearCamera:"50MP+64MP+50MP",frontCamera:"16MP",battery:"5000mAh",charging:"120W",os:"Android 14 / Funtouch 14",colors:["Legend","Alpha","Fire"],category:"gaming",stock:20,status:"published",featured:false},
+  {sku:"VIVOV30P-256",brand:"Vivo",modelName:"Vivo V30 Pro 256GB",slug:"vivo-v30-pro-256gb",description:"ZEISS portrait camera, Dimensity 8200, Aura Light.",images:["https://fdn2.gsmarena.com/vv/bigpic/vivo-v30-pro.jpg"],sellingPrice:41999,originalPrice:46999,processor:"Dimensity 8200",ram:"8GB",storage:"256GB",displaySize:"6.78\"",displayTech:"AMOLED",refreshRate:"120Hz",rearCamera:"50MP+50MP+50MP",frontCamera:"50MP",battery:"5000mAh",charging:"80W",os:"Android 14 / Funtouch 14",colors:["Classic Black","Andaman Blue"],category:"camera",stock:18,status:"published",featured:false},
+  {sku:"OPPOR12-256",brand:"OPPO",modelName:"OPPO Reno 12 Pro 256GB",slug:"oppo-reno-12-pro-256gb",description:"AI portrait camera, Dimensity 7300, 80W SuperVOOC.",images:["https://fdn2.gsmarena.com/vv/bigpic/oppo-reno12-pro-5g.jpg"],sellingPrice:36999,originalPrice:41999,processor:"Dimensity 7300",ram:"12GB",storage:"256GB",displaySize:"6.7\"",displayTech:"AMOLED",refreshRate:"120Hz",rearCamera:"50MP+50MP+8MP",frontCamera:"50MP",battery:"5000mAh",charging:"80W",os:"Android 14 / ColorOS 14",colors:["Sunset Gold","Space Brown"],category:"camera",stock:25,status:"published",featured:false},
+  {sku:"RM12P-256",brand:"Realme",modelName:"Realme 12 Pro+ 256GB",slug:"realme-12-pro-plus-256gb",description:"Periscope telephoto, 3x optical zoom, leather finish.",images:["https://fdn2.gsmarena.com/vv/bigpic/realme-12-pro-plus-5g.jpg"],sellingPrice:29999,originalPrice:34999,processor:"Snapdragon 7s Gen 2",ram:"8GB",storage:"256GB",displaySize:"6.7\"",displayTech:"AMOLED",refreshRate:"120Hz",rearCamera:"50MP+64MP+8MP",frontCamera:"32MP",battery:"5000mAh",charging:"67W",os:"Android 14 / realme UI 5.0",colors:["Submarine Blue","Navigator Beige"],category:"camera",stock:32,status:"published",featured:false},
+  {sku:"MOTOG54-256",brand:"Motorola",modelName:"Moto G54 256GB",slug:"moto-g54-256gb",description:"Dimensity 7020, 5G, clean Android experience.",images:["https://fdn2.gsmarena.com/vv/bigpic/motorola-moto-g54.jpg"],sellingPrice:13999,originalPrice:16999,processor:"Dimensity 7020",ram:"8GB",storage:"256GB",displaySize:"6.5\"",displayTech:"IPS LCD",refreshRate:"120Hz",rearCamera:"50MP+8MP",frontCamera:"16MP",battery:"6000mAh",charging:"30W",os:"Android 13",colors:["Midnight Blue","Mint Green"],category:"budget",stock:70,status:"published",featured:false},
+  {sku:"NOT2-256",brand:"Nothing",modelName:"Nothing Phone (2) 256GB",slug:"nothing-phone-2-256gb",description:"Snapdragon 8+ Gen 1, Glyph interface, Nothing OS 2.",images:["https://fdn2.gsmarena.com/vv/bigpic/nothing-phone-2.jpg"],sellingPrice:44999,originalPrice:49999,processor:"Snapdragon 8+ Gen 1",ram:"12GB",storage:"256GB",displaySize:"6.7\"",displayTech:"LTPO AMOLED",refreshRate:"120Hz",rearCamera:"50MP+50MP",frontCamera:"32MP",battery:"4700mAh",charging:"45W",os:"Android 14 / Nothing OS 2",colors:["White","Dark Gray"],category:"flagship",stock:14,status:"published",featured:true},
+  {sku:"SAMM54-256",brand:"Samsung",modelName:"Galaxy M54 256GB",slug:"galaxy-m54-256gb",description:"6000mAh battery, Snapdragon 888, 120Hz AMOLED.",images:["https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-m54.jpg"],sellingPrice:24999,originalPrice:29999,processor:"Snapdragon 888",ram:"8GB",storage:"256GB",displaySize:"6.7\"",displayTech:"Super AMOLED",refreshRate:"120Hz",rearCamera:"108MP+8MP+2MP",frontCamera:"32MP",battery:"6000mAh",charging:"25W",os:"Android 13 / One UI 5.1",colors:["Silver","Dark Blue"],category:"budget",stock:45,status:"published",featured:false},
+  {sku:"XIA14-256",brand:"Xiaomi",modelName:"Xiaomi 14 256GB",slug:"xiaomi-14-256gb",description:"Leica optics, Snapdragon 8 Gen 3, HyperOS.",images:["https://fdn2.gsmarena.com/vv/bigpic/xiaomi-14.jpg"],sellingPrice:69999,originalPrice:79999,processor:"Snapdragon 8 Gen 3",ram:"12GB",storage:"256GB",displaySize:"6.36\"",displayTech:"LTPO OLED",refreshRate:"120Hz",rearCamera:"50MP+50MP+50MP",frontCamera:"32MP",battery:"4610mAh",charging:"90W",os:"Android 14 / HyperOS",colors:["Jade Green","Black","White"],category:"flagship",stock:16,status:"published",featured:true},
+  {sku:"RMGT6-256",brand:"Realme",modelName:"Realme GT 6 256GB",slug:"realme-gt-6-256gb",description:"Snapdragon 8s Gen 3, 120W charge, 6000nits display.",images:["https://fdn2.gsmarena.com/vv/bigpic/realme-gt-6.jpg"],sellingPrice:40999,originalPrice:45999,processor:"Snapdragon 8s Gen 3",ram:"12GB",storage:"256GB",displaySize:"6.78\"",displayTech:"LTPO AMOLED",refreshRate:"120Hz",rearCamera:"50MP+50MP+8MP",frontCamera:"32MP",battery:"5500mAh",charging:"120W",os:"Android 14 / realme UI 5.0",colors:["Fluid Silver","Razor Green"],category:"gaming",stock:22,status:"published",featured:false},
+  {sku:"VIVOX100-256",brand:"Vivo",modelName:"Vivo X100 256GB",slug:"vivo-x100-256gb",description:"ZEISS 1-inch sensor, Dimensity 9300, pro camera.",images:["https://fdn2.gsmarena.com/vv/bigpic/vivo-x100-5g.jpg"],sellingPrice:63999,originalPrice:69999,processor:"Dimensity 9300",ram:"12GB",storage:"256GB",displaySize:"6.78\"",displayTech:"LTPO AMOLED",refreshRate:"120Hz",rearCamera:"50MP+50MP+64MP",frontCamera:"32MP",battery:"5000mAh",charging:"120W",os:"Android 14 / OriginOS 4",colors:["Asteroid Black","Blue"],category:"camera",stock:12,status:"published",featured:false},
+  {sku:"MOTOE13-128",brand:"Motorola",modelName:"Moto Edge 50 Pro 256GB",slug:"moto-edge-50-pro-256gb",description:"Pantone-validated camera, Snapdragon 7 Gen 3, 125W.",images:["https://fdn2.gsmarena.com/vv/bigpic/motorola-edge-50-pro.jpg"],sellingPrice:31999,originalPrice:36999,processor:"Snapdragon 7 Gen 3",ram:"12GB",storage:"256GB",displaySize:"6.7\"",displayTech:"pOLED",refreshRate:"144Hz",rearCamera:"50MP+13MP+10MP",frontCamera:"50MP",battery:"4500mAh",charging:"125W",os:"Android 14",colors:["Luxe Lavender","Black Beauty","Moonlight Pearl"],category:"camera",stock:28,status:"published",featured:false},
+  {sku:"IP14-128",brand:"Apple",modelName:"iPhone 14 128GB",slug:"iphone-14-128gb",description:"A15 Bionic, 6.1\" OLED, all-day battery.",images:["https://fdn2.gsmarena.com/vv/bigpic/apple-iphone-14.jpg"],sellingPrice:56999,originalPrice:69900,processor:"Apple A15 Bionic",ram:"6GB",storage:"128GB",displaySize:"6.1\"",displayTech:"Super Retina XDR OLED",refreshRate:"60Hz",rearCamera:"12MP+12MP",frontCamera:"12MP",battery:"3279mAh",charging:"20W",os:"iOS 16",colors:["Blue","Purple","Yellow","Midnight","Starlight","Red"],category:"flagship",stock:20,status:"published",featured:false},
+  {sku:"OPNORD3-256",brand:"OnePlus",modelName:"OnePlus Nord 3 256GB",slug:"oneplus-nord-3-256gb",description:"Dimensity 9000, 80W SuperVOOC, 5000mAh.",images:["https://fdn2.gsmarena.com/vv/bigpic/oneplus-nord-3.jpg"],sellingPrice:31999,originalPrice:36999,processor:"Dimensity 9000",ram:"16GB",storage:"256GB",displaySize:"6.74\"",displayTech:"Fluid AMOLED",refreshRate:"120Hz",rearCamera:"50MP+8MP+2MP",frontCamera:"16MP",battery:"5000mAh",charging:"80W",os:"Android 13 / OxygenOS 13.1",colors:["Misty Green","Tempest Gray"],category:"flagship",stock:30,status:"published",featured:false},
+  {sku:"POCOF6-256",brand:"POCO",modelName:"POCO F6 256GB",slug:"poco-f6-256gb",description:"Snapdragon 8s Gen 3, 90W, flagship killer.",images:["https://fdn2.gsmarena.com/vv/bigpic/xiaomi-poco-f6.jpg"],sellingPrice:27999,originalPrice:33999,processor:"Snapdragon 8s Gen 3",ram:"8GB",storage:"256GB",displaySize:"6.67\"",displayTech:"AMOLED",refreshRate:"120Hz",rearCamera:"50MP+8MP",frontCamera:"20MP",battery:"5000mAh",charging:"90W",os:"Android 14 / HyperOS",colors:["Titanium","Black","Green"],category:"gaming",stock:35,status:"published",featured:false},
+  {sku:"R12-128",brand:"Redmi",modelName:"Redmi 12 5G 128GB",slug:"redmi-12-5g-128gb",description:"Affordable 5G, Snapdragon 4 Gen 2, 5000mAh.",images:["https://fdn2.gsmarena.com/vv/bigpic/xiaomi-redmi-12-5g.jpg"],sellingPrice:11999,originalPrice:14999,processor:"Snapdragon 4 Gen 2",ram:"6GB",storage:"128GB",displaySize:"6.79\"",displayTech:"IPS LCD",refreshRate:"90Hz",rearCamera:"50MP+2MP",frontCamera:"8MP",battery:"5000mAh",charging:"18W",os:"Android 13 / MIUI 14",colors:["Moonstone Silver","Pastel Blue","Polar Black"],category:"budget",stock:80,status:"published",featured:false},
+  {sku:"NOTCMF-128",brand:"Nothing",modelName:"CMF Phone 1 128GB",slug:"cmf-phone-1-128gb",description:"Nothing's budget sub-brand. Dimensity 7300, modular design.",images:["https://fdn2.gsmarena.com/vv/bigpic/nothing-cmf-phone-1.jpg"],sellingPrice:15999,originalPrice:17999,processor:"Dimensity 7300",ram:"8GB",storage:"128GB",displaySize:"6.67\"",displayTech:"AMOLED",refreshRate:"120Hz",rearCamera:"50MP+2MP",frontCamera:"16MP",battery:"5000mAh",charging:"33W",os:"Android 14 / Nothing OS 2.6",colors:["Black","Orange","Blue"],category:"budget",stock:50,status:"published",featured:false},
+  {sku:"SAMA55-256",brand:"Samsung",modelName:"Galaxy A55 256GB",slug:"galaxy-a55-256gb",description:"Exynos 1480, metal frame, 4 years updates.",images:["https://fdn2.gsmarena.com/vv/bigpic/samsung-galaxy-a55.jpg"],sellingPrice:32999,originalPrice:39999,processor:"Exynos 1480",ram:"8GB",storage:"256GB",displaySize:"6.6\"",displayTech:"Super AMOLED",refreshRate:"120Hz",rearCamera:"50MP+12MP+5MP",frontCamera:"32MP",battery:"5000mAh",charging:"25W",os:"Android 14 / One UI 6.1",colors:["Awesome Iceblue","Awesome Lilac","Awesome Navy"],category:"budget",stock:38,status:"published",featured:false},
+  {sku:"VIVOT3-256",brand:"Vivo",modelName:"Vivo T3 256GB",slug:"vivo-t3-256gb",description:"Dimensity 7200, 5000mAh, 44W charge.",images:["https://fdn2.gsmarena.com/vv/bigpic/vivo-t3.jpg"],sellingPrice:19999,originalPrice:23999,processor:"Dimensity 7200",ram:"8GB",storage:"256GB",displaySize:"6.67\"",displayTech:"AMOLED",refreshRate:"120Hz",rearCamera:"50MP+2MP",frontCamera:"16MP",battery:"5000mAh",charging:"44W",os:"Android 14 / Funtouch 14",colors:["Cosmic Blue","Crystal Flakes"],category:"budget",stock:42,status:"published",featured:false},
+  {sku:"IQOOZ9-128",brand:"iQOO",modelName:"iQOO Z9 128GB",slug:"iqoo-z9-128gb",description:"Snapdragon 7 Gen 3, 6000mAh, AMOLED.",images:["https://fdn2.gsmarena.com/vv/bigpic/vivo-iqoo-z9.jpg"],sellingPrice:19999,originalPrice:23999,processor:"Snapdragon 7 Gen 3",ram:"8GB",storage:"128GB",displaySize:"6.67\"",displayTech:"AMOLED",refreshRate:"120Hz",rearCamera:"50MP+2MP",frontCamera:"16MP",battery:"6000mAh",charging:"44W",os:"Android 14 / Funtouch 14",colors:["Brushed Green","Graphene Blue"],category:"budget",stock:48,status:"published",featured:false},
+  {sku:"OPPOR12-256",brand:"OPPO",modelName:"OPPO Reno 12 256GB",slug:"oppo-reno-12-256gb",description:"Dimensity 7300, AI features, 67W SuperVOOC.",images:["https://fdn2.gsmarena.com/vv/bigpic/oppo-reno12-5g.jpg"],sellingPrice:32999,originalPrice:37999,processor:"Dimensity 7300",ram:"8GB",storage:"256GB",displaySize:"6.7\"",displayTech:"AMOLED",refreshRate:"120Hz",rearCamera:"50MP+8MP+2MP",frontCamera:"32MP",battery:"5000mAh",charging:"67W",os:"Android 14 / ColorOS 14",colors:["Sunset Peach","Matte Brown"],category:"camera",stock:26,status:"published",featured:false},
+  {sku:"PXN-128",brand:"Google",modelName:"Pixel 8a 128GB",slug:"pixel-8a-128gb",description:"Tensor G3, AI camera, 7 years of updates.",images:["https://fdn2.gsmarena.com/vv/bigpic/google-pixel-8a.jpg"],sellingPrice:49999,originalPrice:52999,processor:"Google Tensor G3",ram:"8GB",storage:"128GB",displaySize:"6.1\"",displayTech:"OLED",refreshRate:"120Hz",rearCamera:"64MP+13MP",frontCamera:"13MP",battery:"4492mAh",charging:"18W",os:"Android 14",colors:["Obsidian","Porcelain","Bay","Aloe"],category:"camera",stock:22,status:"published",featured:true},
+  {sku:"RMGTNEO6-256",brand:"Realme",modelName:"Realme GT Neo 6 256GB",slug:"realme-gt-neo-6-256gb",description:"Snapdragon 8s Gen 3, 120W, 5500mAh.",images:["https://fdn2.gsmarena.com/vv/bigpic/realme-gt-neo6.jpg"],sellingPrice:32999,originalPrice:37999,processor:"Snapdragon 8s Gen 3",ram:"12GB",storage:"256GB",displaySize:"6.78\"",displayTech:"LTPO AMOLED",refreshRate:"120Hz",rearCamera:"50MP+8MP",frontCamera:"32MP",battery:"5500mAh",charging:"120W",os:"Android 14 / realme UI 5.0",colors:["Silver","Green"],category:"gaming",stock:20,status:"published",featured:false},
+];
+
+/* ---------- STATE ---------- */
+const DB = {
+  products: JSON.parse(localStorage.getItem("mv_products") || "null") || SEED_PRODUCTS.map((p,i)=>({
+    ...p, _id: p.sku, createdAt: new Date(Date.now()-i*86400000).toISOString(), popularity: 100-i
+  })),
+  users: JSON.parse(localStorage.getItem("mv_users") || "{}"),
+  orders: JSON.parse(localStorage.getItem("mv_orders") || "[]"),
+  session: JSON.parse(localStorage.getItem("mv_session") || "null"),
+  adminSession: JSON.parse(localStorage.getItem("mv_adminSession") || "null"),
+  cart: JSON.parse(localStorage.getItem("mv_cart") || "[]"),
+  wishlist: JSON.parse(localStorage.getItem("mv_wishlist") || "[]"),
+  pendingAction: null,
+  lastOrderRef: null,
+};
+const save = () => {
+  localStorage.setItem("mv_products", JSON.stringify(DB.products));
+  localStorage.setItem("mv_users", JSON.stringify(DB.users));
+  localStorage.setItem("mv_orders", JSON.stringify(DB.orders));
+  localStorage.setItem("mv_session", JSON.stringify(DB.session));
+  localStorage.setItem("mv_adminSession", JSON.stringify(DB.adminSession));
+  localStorage.setItem("mv_cart", JSON.stringify(DB.cart));
+  localStorage.setItem("mv_wishlist", JSON.stringify(DB.wishlist));
+};
+
+/* ---------- HELPERS ---------- */
+const fmt = n => "₹" + n.toLocaleString("en-IN");
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const toast = (msg) => {
+  const t = $("#toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(t._t); t._t = setTimeout(()=>t.classList.remove("show"), 2400);
+};
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isAuth = () => !!(DB.session && DB.session.email);
+
+/* ---------- VIEW SWITCHING ---------- */
+const VIEWS = ["hero","checkoutView","successView","wishlistView","adminGateView","adminLoginView","adminView"];
+function setView(id){
+  VIEWS.forEach(v=>{
+    const el = document.getElementById(v);
+    if(el){
+      if(v === "hero") el.style.display = (id==="hero") ? "block" : "none";
+      else el.classList.toggle("active", v === id);
+    }
+  });
+  const mainShop = $("#app-view");
+  if(id === "hero") mainShop.style.display = "block";
+  else mainShop.style.display = "none";
+  // Also hide featured section when in checkout etc. (it's inside #app-view)
+  window.scrollTo({top:0, behavior:"instant"});
+  lucide.createIcons();
+}
+function showShop(){ 
+  if(location.hash === "#/secure-control") return;
+  history.replaceState(null,""," "); 
+  setView("hero"); renderProducts(); renderCart(); renderHero(); 
+}
+
+/* ---------- PRODUCT RENDER ---------- */
+function filteredProducts(){
+  const q = ($("#searchInput")?.value || "").toLowerCase().trim();
+  const brand = $("#filterBrand")?.value || "";
+  const cat = $("#filterCat")?.value || "";
+  const sort = $("#filterSort")?.value || "new";
+  const price = $("#filterPrice")?.value || "";
+  let list = DB.products.filter(p=>p.status==="published");
+  if(q) list = list.filter(p =>
+    [p.brand,p.modelName,p.processor,p.description,p.ram,p.storage].join(" ").toLowerCase().includes(q)
+  );
+  if(brand) list = list.filter(p=>p.brand===brand);
+  if(cat) list = list.filter(p=>p.category===cat);
+  if(price){
+    const [lo,hi] = price.split("-").map(Number);
+    list = list.filter(p=>p.sellingPrice>=lo && p.sellingPrice<=hi);
+  }
+  if(sort==="low") list.sort((a,b)=>a.sellingPrice-b.sellingPrice);
+  else if(sort==="high") list.sort((a,b)=>b.sellingPrice-a.sellingPrice);
+  else if(sort==="disc") list.sort((a,b)=>b.discountPercent-a.discountPercent);
+  else list.sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  return list;
+}
+
+function productCard(p){
+  const inWish = DB.wishlist.includes(p._id);
+  const oos = p.stock<=0;
+  return `
+  <div class="p-card" data-id="${p._id}" onmousemove="tilt(event,this)" onmouseleave="tiltReset(this)">
+    <div class="p-img">
+      <div class="p-badges">
+        ${p.discountPercent>0 ? `<span class="p-badge disc">-${p.discountPercent}%</span>`:""}
+        ${p.featured ? `<span class="p-badge featured">Featured</span>`:""}
+        ${oos ? `<span class="p-badge oos">Out of stock</span>`:""}
+      </div>
+      <button class="wish-btn ${inWish?'active':''}" onclick="toggleWishlist('${p._id}',event)">
+        <i data-lucide="heart"></i>
+      </button>
+      <img src="${esc(p.images[0]||"")}" alt="${esc(p.modelName)}" loading="lazy"/>
+    </div>
+    <div class="p-info">
+      <div class="p-brand">${esc(p.brand)}</div>
+      <div class="p-name">${esc(p.modelName)}</div>
+      <div class="p-specs"><span>${esc(p.ram||"")}</span><span>${esc(p.storage||"")}</span><span>${esc(p.processor||"").slice(0,22)}</span></div>
+      <div class="p-price"><span class="now">${fmt(p.sellingPrice)}</span><span class="was">${fmt(p.originalPrice)}</span></div>
+      <div class="p-actions">
+        <button class="add" onclick="addToCart('${p._id}',event)" ${oos?"disabled style='opacity:.4'":""}><i data-lucide="shopping-bag"></i> Add</button>
+        <button class="buy" onclick="buyNow('${p._id}',event)" ${oos?"disabled style='opacity:.4'":""}><i data-lucide="zap"></i> Buy Now</button>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderProducts(){
+  const grid = $("#productGrid"); if(!grid) return;
+  const list = filteredProducts();
+  grid.innerHTML = list.length ? list.map(productCard).join("") :
+    `<div class="empty-page" style="grid-column:1/-1">No products match your filters.</div>`;
+  // update brand filter
+  const brandSel = $("#filterBrand");
+  if(brandSel && brandSel.options.length<=1){
+    const brands = [...new Set(DB.products.map(p=>p.brand))].sort();
+    brands.forEach(b=>{ const o=document.createElement("option"); o.value=b; o.textContent=b; brandSel.appendChild(o); });
+  }
+  lucide.createIcons();
+  if(window.gsap){
+    gsap.fromTo(".p-card",{opacity:0,y:30},{opacity:1,y:0,duration:.6,stagger:.05,ease:"power2.out",overwrite:true});
+  }
+}
+
+function renderHero(){
+  const featured = DB.products.filter(p=>p.featured && p.status==="published").slice(0,3);
+  ["hf1","hf2","hf3"].forEach((id,i)=>{
+    const el = document.getElementById(id);
+    if(el && featured[i]) el.src = featured[i].images[0] || "";
+  });
+}
+
+function clearFilters(){
+  ["filterBrand","filterCat","filterSort","filterPrice"].forEach(id=>{const el=$("#"+id); if(el) el.value="";});
+  $("#searchInput").value = "";
+  renderProducts();
+}
+
+function tilt(e, card){
+  const r = card.getBoundingClientRect();
+  const x = e.clientX - r.left, y = e.clientY - r.top;
+  card.style.setProperty("--mx", x+"px"); card.style.setProperty("--my", y+"px");
+  const rx = ((y/r.height)-.5)*-6, ry = ((x/r.width)-.5)*6;
+  card.style.transform = `translateY(-6px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+}
+function tiltReset(c){ c.style.transform = ""; }
+
+/* ---------- CART ---------- */
+function openCart(){ $("#cartBackdrop").classList.add("show"); $("#cartDrawer").classList.add("open"); renderCart(); }
+function closeCart(){ $("#cartBackdrop").classList.remove("show"); $("#cartDrawer").classList.remove("open"); }
+
+function renderCart(){
+  const body = $("#cartBody"), foot = $("#cartFoot");
+  const badge = $("#cartBadge");
+  const count = DB.cart.reduce((s,i)=>s+i.qty,0);
+  badge.style.display = count?"flex":"none"; badge.textContent = count;
+  if(!DB.cart.length){
+    body.innerHTML = `<div class="cart-empty"><i data-lucide="shopping-bag"></i><p>Your cart is empty.</p></div>`;
+    foot.innerHTML = `<button class="btn btn-ghost" onclick="closeCart()">Continue Shopping</button>`;
+  } else {
+    body.innerHTML = DB.cart.map(ci=>{
+      const p = DB.products.find(x=>x._id===ci.id); if(!p) return "";
+      return `
+      <div class="cart-item">
+        <img src="${esc(p.images[0]||"")}" alt="">
+        <div>
+          <div class="ci-name">${esc(p.modelName)}</div>
+          <div class="ci-price">${fmt(p.sellingPrice)}</div>
+          <div class="qty">
+            <button onclick="changeQty('${p._id}',-1)">−</button>
+            <span>${ci.qty}</span>
+            <button onclick="changeQty('${p._id}',1)">+</button>
+          </div>
+        </div>
+        <button class="ci-remove" onclick="removeFromCart('${p._id}')">Remove</button>
+      </div>`;
+    }).join("");
+    const subtotal = DB.cart.reduce((s,ci)=>{const p=DB.products.find(x=>x._id===ci.id); return s + (p?p.sellingPrice*ci.qty:0);},0);
+    const orig = DB.cart.reduce((s,ci)=>{const p=DB.products.find(x=>x._id===ci.id); return s + (p?p.originalPrice*ci.qty:0);},0);
+    const saved = orig - subtotal;
+    foot.innerHTML = `
+      <div class="row-between"><span>Subtotal</span><span>${fmt(subtotal)}</span></div>
+      <div class="row-between"><span>You save</span><span style="color:var(--secondary)">${fmt(saved)}</span></div>
+      <div class="row-between total"><span>Total</span><span>${fmt(subtotal)}</span></div>
+      <button class="btn btn-primary" onclick="closeCart();goCheckout()"><i data-lucide="check"></i> Proceed to Checkout</button>
+      <button class="wa-btn" onclick="whatsappCart()" style="justify-content:center"><i data-lucide="message-circle"></i> Order on WhatsApp</button>
+    `;
+  }
+  lucide.createIcons();
+}
+
+function addToCart(id, e){
+  if(e) e.stopPropagation();
+  requireAuth(()=>{
+    const p = DB.products.find(x=>x._id===id);
+    if(!p) return;
+    if(p.stock<=0){ toast("Out of stock"); return; }
+    const item = DB.cart.find(ci=>ci.id===id);
+    if(item){
+      if(item.qty>=p.stock){ toast("Max stock reached"); return; }
+      item.qty++;
+    } else DB.cart.push({id, qty:1});
+    save(); renderCart(); toast("Added to cart");
+  });
+}
+function changeQty(id, d){
+  const item = DB.cart.find(ci=>ci.id===id); if(!item) return;
+  const p = DB.products.find(x=>x._id===id);
+  item.qty += d;
+  if(item.qty<=0) DB.cart = DB.cart.filter(x=>x.id!==id);
+  else if(item.qty > p.stock){ item.qty = p.stock; toast("Max stock reached"); }
+  save(); renderCart();
+}
+function removeFromCart(id){ DB.cart = DB.cart.filter(x=>x.id!==id); save(); renderCart(); }
+
+/* ---------- WISHLIST ---------- */
+function toggleWishlist(id, e){
+  if(e) e.stopPropagation();
+  requireAuth(()=>{
+    if(DB.wishlist.includes(id)) DB.wishlist = DB.wishlist.filter(x=>x!==id);
+    else DB.wishlist.push(id);
+    save(); renderProducts(); renderWishBadge();
+    toast(DB.wishlist.includes(id) ? "Saved to wishlist" : "Removed from wishlist");
+  });
+}
+function renderWishBadge(){
+  const b = $("#wishBadge");
+  b.style.display = DB.wishlist.length?"flex":"none"; b.textContent = DB.wishlist.length;
+}
+function openWishlist(){
+  setView("wishlistView");
+  const grid = $("#wishlistGrid");
+  const items = DB.wishlist.map(id=>DB.products.find(p=>p._id===id)).filter(Boolean);
+  grid.innerHTML = items.length ? items.map(productCard).join("") :
+    `<div class="empty-page" style="grid-column:1/-1"><i data-lucide="heart"></i><p>Your wishlist is empty.</p><button class="btn btn-primary" style="margin-top:16px" onclick="showShop()">Discover Phones</button></div>`;
+  lucide.createIcons();
+}
+
+/* ---------- BUY NOW ---------- */
+function buyNow(id, e){
+  if(e) e.stopPropagation();
+  requireAuth(()=>{
+    DB.cart = [{id, qty:1}];
+    save(); renderCart();
+    goCheckout();
+  });
+}
+
+/* ---------- AUTH ---------- */
+function requireAuth(fn){
+  if(isAuth()) { fn(); return; }
+  DB.pendingAction = fn;
+  showAuth();
+}
+function showAuth(){
+  if(isAuth()){ toast("You're already signed in"); return; }
+  $("#authModal").classList.add("show");
+  $("#otpField").style.display = "none";
+  $("#authSubmitBtn").textContent = "Continue";
+  lucide.createIcons();
+}
+function closeAuth(){ $("#authModal").classList.remove("show"); DB.pendingAction=null; }
+function handleAuth(e){
+  e.preventDefault();
+  const name = $("#aName").value.trim();
+  const phone = $("#aPhone").value.trim();
+  const email = $("#aEmail").value.trim().toLowerCase();
+  if(!/^[6-9]\d{9}$/.test(phone)){ toast("Invalid Indian mobile number"); return; }
+  if(!/^\S+@\S+\.\S+$/.test(email)){ toast("Invalid email"); return; }
+  const otpField = $("#otpField");
+  if(otpField.style.display === "none"){
+    otpField.style.display = "flex";
+    $("#authSubmitBtn").textContent = "Verify & Sign In";
+    toast("Test mode: any 6-digit OTP works");
+    return;
+  }
+  const otp = $("#aOtp").value.trim();
+  if(!/^\d{6}$/.test(otp)){ toast("Enter a 6-digit OTP"); return; }
+  DB.users[email] = { name, email, phone, joined: new Date().toISOString() };
+  DB.session = { email, phone, name };
+  save();
+  $("#authModal").classList.remove("show");
+  renderAccountBtn();
+  const fn = DB.pendingAction; DB.pendingAction = null;
+  toast("Signed in — welcome, " + name);
+  if(fn) fn();
+}
+function renderAccountBtn(){
+  const btn = $("#accountBtn");
+  if(isAuth()){
+    btn.innerHTML = `<i data-lucide="user-check"></i>`;
+    btn.title = DB.session.name || DB.session.email;
+    btn.onclick = () => { if(confirm("Sign out?")){ DB.session=null; save(); renderAccountBtn(); toast("Signed out"); } };
+  } else {
+    btn.innerHTML = `<i data-lucide="user"></i>`;
+    btn.onclick = () => showAuth();
+  }
+  lucide.createIcons();
+}
+
+/* ---------- CHECKOUT ---------- */
+function goCheckout(){
+  requireAuth(()=>{
+    if(!DB.cart.length){ toast("Your cart is empty"); return; }
+    if(DB.session){
+      $("#coName").value = DB.session.name || "";
+      $("#coEmail").value = DB.session.email || "";
+      $("#coPhone").value = DB.session.phone || "";
+    }
+    renderCheckoutSummary();
+    setView("checkoutView");
+  });
+}
+function renderCheckoutSummary(){
+  const el = $("#coSummary");
+  let subtotal = 0;
+  el.innerHTML = DB.cart.map(ci=>{
+    const p = DB.products.find(x=>x._id===ci.id); if(!p) return "";
+    subtotal += p.sellingPrice * ci.qty;
+    return `<div class="summary-item"><img src="${esc(p.images[0]||"")}"><div class="si-info"><div class="si-name">${esc(p.modelName)} × ${ci.qty}</div><div class="si-price">${fmt(p.sellingPrice)} each</div></div></div>`;
+  }).join("");
+  $("#coSub").textContent = fmt(subtotal);
+  $("#coTotal").textContent = fmt(subtotal);
+}
+function validateCheckout(){
+  const req = ["coName","coPhone","coEmail","coHouse","coStreet","coCity","coState","coPin"];
+  for(const id of req){
+    const v = $("#"+id).value.trim();
+    if(!v){ toast("Please fill all required fields"); $("#"+id).focus(); return false; }
+  }
+  const phone = $("#coPhone").value.trim(), pin = $("#coPin").value.trim();
+  if(!/^[6-9]\d{9}$/.test(phone)){ toast("Invalid Indian mobile number"); return false; }
+  if(!/^\d{6}$/.test(pin)){ toast("PIN code must be 6 digits"); return false; }
+  return true;
+}
+function buildOrder(){
+  let subtotal = 0;
+  const items = DB.cart.map(ci=>{
+    const p = DB.products.find(x=>x._id===ci.id);
+    subtotal += p.sellingPrice * ci.qty;
+    return {
+      product: p._id, name: p.modelName, brand: p.brand, model: p.modelName,
+      image: p.images[0]||"", ram: p.ram, storage: p.storage,
+      qty: ci.qty, unitPrice: p.sellingPrice
+    };
+  });
+  const ref = "MV" + Date.now().toString(36).toUpperCase().slice(-8);
+  const order = {
+    orderRef: ref, user: DB.session.email, items,
+    customer: { fullName: $("#coName").value.trim(), phone: $("#coPhone").value.trim(), email: $("#coEmail").value.trim() },
+    address: {
+      house: $("#coHouse").value.trim(), street: $("#coStreet").value.trim(), area: $("#coArea").value.trim(),
+      city: $("#coCity").value.trim(), state: $("#coState").value.trim(), pincode: $("#coPin").value.trim(),
+      landmark: $("#coLandmark").value.trim()
+    },
+    subtotal, discount: 0, deliveryCharge: 0, totalAmount: subtotal,
+    paymentMethod: $("#coPay").value, paymentStatus: "pending",
+    status: "requested", createdAt: new Date().toISOString()
+  };
+  return order;
+}
+function placeOrder(){
+  if(!validateCheckout()) return;
+  const order = buildOrder();
+  DB.orders.push(order);
+  // decrement stock
+  DB.cart.forEach(ci=>{
+    const p = DB.products.find(x=>x._id===ci.id);
+    if(p) p.stock = Math.max(0, p.stock - ci.qty);
+  });
+  DB.cart = []; DB.lastOrderRef = order.orderRef;
+  save(); renderCart();
+  $("#orderRefOut").textContent = order.orderRef;
+  setView("successView");
+  toast("Order request saved");
+}
+function whatsappCheckout(){
+  if(!validateCheckout()) return;
+  const order = buildOrder();
+  DB.orders.push(order);
+  DB.cart.forEach(ci=>{
+    const p = DB.products.find(x=>x._id===ci.id);
+    if(p) p.stock = Math.max(0, p.stock - ci.qty);
+  });
+  DB.cart = []; DB.lastOrderRef = order.orderRef; save(); renderCart();
+  openWhatsapp(order);
+  $("#orderRefOut").textContent = order.orderRef;
+  setView("successView");
+}
+function openWhatsapp(order){
+  const lines = [
+    "MOBVERSE — NEW ORDER ENQUIRY",
+    "",
+    "Order Reference: " + order.orderRef,
+    "Customer Name: " + order.customer.fullName,
+    "Customer Phone: +91" + order.customer.phone,
+    "Customer Email: " + order.customer.email,
+    "",
+    "--- ITEMS ---",
+    ...order.items.map(it => 
+      `• ${it.brand} ${it.model}\n  RAM: ${it.ram||"-"} | Storage: ${it.storage||"-"}\n  Qty: ${it.qty} × ₹${it.unitPrice.toLocaleString("en-IN")}\n  Image: ${it.image}`
+    ),
+    "",
+    "--- DELIVERY ADDRESS ---",
+    `${order.address.house}, ${order.address.street}`,
+    order.address.area ? order.address.area : "",
+    `${order.address.city}, ${order.address.state} - ${order.address.pincode}`,
+    order.address.landmark ? "Landmark: " + order.address.landmark : "",
+    "",
+    "Subtotal: ₹" + order.subtotal.toLocaleString("en-IN"),
+    "Delivery: FREE",
+    "TOTAL: ₹" + order.totalAmount.toLocaleString("en-IN"),
+    "",
+    "Payment method: " + order.paymentMethod,
+    "Status: REQUESTED (awaiting admin confirmation)",
+  ].filter(Boolean).join("\n");
+  const url = "https://wa.me/918318368402?text=" + encodeURIComponent(lines);
+  window.open(url, "_blank");
+  toast("Opening WhatsApp…");
+}
+function whatsappCart(){
+  if(!DB.cart.length){ toast("Cart is empty"); return; }
+  requireAuth(()=>{
+    if(!DB.session){ return; }
+    const items = DB.cart.map(ci=>{
+      const p = DB.products.find(x=>x._id===ci.id);
+      return `• ${p.brand} ${p.modelName} × ${ci.qty} — ₹${(p.sellingPrice*ci.qty).toLocaleString("en-IN")}\n  Image: ${p.images[0]}`;
+    });
+    const total = DB.cart.reduce((s,ci)=>{const p=DB.products.find(x=>x._id===ci.id);return s+p.sellingPrice*ci.qty;},0);
+    const msg = ["MOBVERSE — CART ENQUIRY","",
+      "Customer: " + DB.session.name + " | +91 " + DB.session.phone + " | " + DB.session.email,"",
+      "--- ITEMS ---", ...items,"",
+      "Total: ₹" + total.toLocaleString("en-IN"),"",
+      "Please contact me to confirm this order."].join("\n");
+    window.open("https://wa.me/918318368402?text="+encodeURIComponent(msg),"_blank");
+  });
+}
+function resendWhatsapp(){
+  const order = DB.orders.find(o=>o.orderRef===DB.lastOrderRef);
+  if(order) openWhatsapp(order); else toast("No recent order");
+}
+
+/* ---------- NEWSLETTER ---------- */
+function subscribeNews(e){
+  e.preventDefault();
+  toast("Subscribed! (Demo only — no email sent)");
+  e.target.reset();
+}
+
+/* ---------- ADMIN ---------- */
+const ADMIN = { email: "admin@mobverse.in", pass: "Mobverse@2025", accessCode: "mobverse-vault-2025" };
+
+function adminRoute(){
+  if(DB.adminSession){
+    setView("adminView");
+    adminTab("dash");
+  } else if(sessionStorage.getItem("mv_gate_ok") === "1"){
+    setView("adminLoginView");
+  } else {
+    setView("adminGateView");
+  }
+}
+function adminGateSubmit(e){
+  e.preventDefault();
+  const v = $("#gateCode").value.trim();
+  if(v === ADMIN.accessCode){
+    sessionStorage.setItem("mv_gate_ok","1");
+    setView("adminLoginView");
+    toast("Access code verified");
+  } else {
+    toast("Invalid access code");
+  }
+}
+function adminLoginSubmit(e){
+  e.preventDefault();
+  const em = $("#admEmail").value.trim().toLowerCase();
+  const pw = $("#admPass").value;
+  if(em === ADMIN.email && pw === ADMIN.pass){
+    DB.adminSession = { email: em, at: new Date().toISOString() };
+    save(); setView("adminView"); adminTab("dash"); toast("Welcome, Admin");
+  } else {
+    toast("Invalid credentials");
+  }
+}
+function adminLogout(){
+  DB.adminSession = null; save();
+  sessionStorage.removeItem("mv_gate_ok");
+  setView("adminGateView");
+  toast("Signed out");
+}
+
+function adminTab(tab){
+  $$(".admin-nav button[data-tab]").forEach(b=>b.classList.toggle("active", b.dataset.tab===tab));
+  const main = $("#adminMain");
+  if(tab==="dash"){
+    const stats = {
+      products: DB.products.length,
+      orders: DB.orders.length,
+      pending: DB.orders.filter(o=>o.status==="requested").length,
+      confirmed: DB.orders.filter(o=>o.status==="confirmed").length,
+      cancelled: DB.orders.filter(o=>o.status==="cancelled").length,
+      customers: Object.keys(DB.users).length,
+      lowStock: DB.products.filter(p=>p.stock<10).length,
+    };
+    const recent = [...DB.orders].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0,5);
+    main.innerHTML = `
+      <h1>Dashboard</h1>
+      <p class="lead">Overview of your store.</p>
+      <div class="stat-grid">
+        <div class="stat"><div class="lbl">Total Products</div><div class="val">${stats.products}</div></div>
+        <div class="stat"><div class="lbl">Total Orders</div><div class="val">${stats.orders}</div></div>
+        <div class="stat"><div class="lbl">Pending</div><div class="val warn">${stats.pending}</div></div>
+        <div class="stat"><div class="lbl">Confirmed</div><div class="val">${stats.confirmed}</div></div>
+        <div class="stat"><div class="lbl">Cancelled</div><div class="val">${stats.cancelled}</div></div>
+        <div class="stat"><div class="lbl">Customers</div><div class="val">${stats.customers}</div></div>
+        <div class="stat"><div class="lbl">Low Stock (<10)</div><div class="val warn">${stats.lowStock}</div></div>
+      </div>
+      <h3 style="margin-bottom:12px">Recent Orders</h3>
+      ${recent.length ? `<table class="data-table">
+        <thead><tr><th>Ref</th><th>Customer</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+        <tbody>${recent.map(o=>`<tr><td>${esc(o.orderRef)}</td><td>${esc(o.customer.fullName)}</td><td>${fmt(o.totalAmount)}</td><td><span class="pill ${o.status}">${o.status}</span></td><td>${new Date(o.createdAt).toLocaleDateString("en-IN")}</td></tr>`).join("")}</tbody>
+      </table>` : `<p style="color:var(--muted)">No orders yet.</p>`}
+    `;
+  } else if(tab==="products"){
+    main.innerHTML = `
+      <h1>Products</h1>
+      <p class="lead">Add, edit, or remove smartphones.</p>
+      <div style="display:flex;gap:10px;margin-bottom:16px">
+        <button class="btn btn-primary btn-sm" onclick="adminAddProduct()"><i data-lucide="plus"></i> Add Product</button>
+      </div>
+      <table class="data-table">
+        <thead><tr><th>Image</th><th>Name</th><th>Brand</th><th>Price</th><th>Stock</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${DB.products.map(p=>`<tr>
+            <td><img src="${esc(p.images[0]||"")}" style="width:40px;height:40px;object-fit:contain;border-radius:6px;background:rgba(255,255,255,.03)"/></td>
+            <td>${esc(p.modelName)}</td>
+            <td>${esc(p.brand)}</td>
+            <td>${fmt(p.sellingPrice)}</td>
+            <td>${p.stock}</td>
+            <td><span class="pill ${p.status}">${p.status.replace("_"," ")}</span></td>
+            <td class="admin-actions">
+              <button class="btn-sm btn-ok" onclick="adminEditProduct('${p._id}')">Edit</button>
+              <button class="btn-sm btn-danger" onclick="adminDeleteProduct('${p._id}')">Delete</button>
+            </td>
+          </tr>`).join("")}
+        </tbody>
+      </table>
+      <div id="adminProductFormWrap" style="margin-top:24px"></div>
+    `;
+  } else if(tab==="orders"){
+    main.innerHTML = `
+      <h1>Orders</h1>
+      <p class="lead">Manage customer orders and update statuses.</p>
+      ${DB.orders.length ? `<table class="data-table">
+        <thead><tr><th>Ref</th><th>Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody>
+          ${DB.orders.slice().reverse().map(o=>`<tr>
+            <td>${esc(o.orderRef)}</td>
+            <td>${esc(o.customer.fullName)}<br><small style="color:var(--muted)">+91 ${esc(o.customer.phone)}</small></td>
+            <td>${o.items.reduce((s,i)=>s+i.qty,0)} item(s)</td>
+            <td>${fmt(o.totalAmount)}</td>
+            <td><span class="pill ${o.status}">${o.status}</span></td>
+            <td class="admin-actions">
+              <select onchange="adminUpdateOrder('${o.orderRef}',this.value)" style="padding:6px;font-size:12px;width:auto">
+                ${["requested","confirmed","shipped","delivered","cancelled"].map(s=>`<option value="${s}" ${o.status===s?"selected":""}>${s}</option>`).join("")}
+              </select>
+              <button class="btn-sm btn-ok" onclick="adminViewOrder('${o.orderRef}')">View</button>
+            </td>
+          </tr>`).join("")}
+        </tbody>
+      </table>` : `<p style="color:var(--muted)">No orders yet.</p>`}
+      <div id="adminOrderDetail" style="margin-top:24px"></div>
+    `;
+  } else if(tab==="customers"){
+    const users = Object.values(DB.users);
+    main.innerHTML = `
+      <h1>Customers</h1>
+      <p class="lead">Registered shoppers.</p>
+      ${users.length ? `<table class="data-table">
+        <thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th></tr></thead>
+        <tbody>${users.map(u=>`<tr>
+          <td>${esc(u.name)}</td>
+          <td>${esc(u.email)}</td>
+          <td>+91 ${esc(u.phone)}</td>
+          <td>${new Date(u.joined).toLocaleDateString("en-IN")}</td>
+        </tr>`).join("")}</tbody>
+      </table>` : `<p style="color:var(--muted)">No customers yet.</p>`}
+    `;
+  }
+  lucide.createIcons();
+}
+
+function adminAddProduct(){
+  const wrap = $("#adminProductFormWrap");
+  wrap.innerHTML = productFormHTML(null);
+  lucide.createIcons();
+  wrap.scrollIntoView({behavior:"smooth"});
+}
+function adminEditProduct(id){
+  const p = DB.products.find(x=>x._id===id); if(!p) return;
+  const wrap = $("#adminProductFormWrap");
+  wrap.innerHTML = productFormHTML(p);
+  lucide.createIcons();
+  wrap.scrollIntoView({behavior:"smooth"});
+}
+function productFormHTML(p){
+  const v = (f,d="") => p ? esc(p[f] ?? d) : d;
+  return `
+  <div class="co-card">
+    <h3>${p ? "Edit Product" : "Add New Product"}</h3>
+    <div class="admin-form-grid" id="pForm">
+      <div class="field"><label>SKU *</label><input id="pfSku" value="${v("sku")}"/></div>
+      <div class="field"><label>Brand *</label><input id="pfBrand" value="${v("brand")}"/></div>
+      <div class="field full"><label>Model Name *</label><input id="pfModel" value="${v("modelName")}"/></div>
+      <div class="field full"><label>Description</label><textarea id="pfDesc" rows="3">${v("description")}</textarea></div>
+      <div class="field full"><label>Image URL</label><input id="pfImage" value="${p?esc(p.images[0]||""):""}"/></div>
+      <div class="field"><label>Selling Price (₹) *</label><input id="pfPrice" type="number" value="${v("sellingPrice",0)}"/></div>
+      <div class="field"><label>Original Price (₹) *</label><input id="pfOrig" type="number" value="${v("originalPrice",0)}"/></div>
+      <div class="field"><label>Processor</label><input id="pfProc" value="${v("processor")}"/></div>
+      <div class="field"><label>RAM</label><input id="pfRam" value="${v("ram")}"/></div>
+      <div class="field"><label>Storage</label><input id="pfStorage" value="${v("storage")}"/></div>
+      <div class="field"><label>Display</label><input id="pfDisplay" value="${v("displaySize")}"/></div>
+      <div class="field"><label>Refresh Rate</label><input id="pfRefresh" value="${v("refreshRate")}"/></div>
+      <div class="field"><label>Rear Camera</label><input id="pfRear" value="${v("rearCamera")}"/></div>
+      <div class="field"><label>Front Camera</label><input id="pfFront" value="${v("frontCamera")}"/></div>
+      <div class="field"><label>Battery</label><input id="pfBattery" value="${v("battery")}"/></div>
+      <div class="field"><label>Charging</label><input id="pfCharge" value="${v("charging")}"/></div>
+      <div class="field"><label>OS</label><input id="pfOS" value="${v("os")}"/></div>
+      <div class="field"><label>Stock *</label><input id="pfStock" type="number" value="${v("stock",0)}"/></div>
+      <div class="field"><label>Category</label>
+        <select id="pfCat">
+          ${["flagship","budget","camera","gaming","trending"].map(c=>`<option value="${c}" ${p&&p.category===c?"selected":""}>${c}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field"><label>Status</label>
+        <select id="pfStatus">
+          ${["published","draft","out_of_stock"].map(s=>`<option value="${s}" ${p&&p.status===s?"selected":""}>${s.replace("_"," ")}</option>`).join("")}
+        </select>
+      </div>
+      <div class="field"><label>Featured</label>
+        <select id="pfFeatured"><option value="false" ${p&&!p.featured?"selected":""}>No</option><option value="true" ${p&&p.featured?"selected":""}>Yes</option></select>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;margin-top:16px">
+      <button class="btn btn-primary" onclick="adminSaveProduct('${p?p._id:""}')">${p?"Update":"Create"}</button>
+      <button class="btn btn-ghost" onclick="$('#adminProductFormWrap').innerHTML=''">Cancel</button>
+    </div>
+  </div>`;
+}
+function adminSaveProduct(id){
+  const get = k => $("#"+k).value.trim();
+  const data = {
+    sku: get("pfSku"), brand: get("pfBrand"), modelName: get("pfModel"),
+    description: get("pfDesc"),
+    images: [get("pfImage")],
+    sellingPrice: +get("pfPrice"), originalPrice: +get("pfOrig"),
+    processor: get("pfProc"), ram: get("pfRam"), storage: get("pfStorage"),
+    displaySize: get("pfDisplay"), refreshRate: get("pfRefresh"),
+    rearCamera: get("pfRear"), frontCamera: get("pfFront"),
+    battery: get("pfBattery"), charging: get("pfCharge"), os: get("pfOS"),
+    stock: +get("pfStock"), category: $("#pfCat").value,
+    status: $("#pfStatus").value, featured: $("#pfFeatured").value === "true",
+    slug: get("pfModel").toLowerCase().replace(/[^a-z0-9]+/g,"-"),
+  };
+  if(!data.sku || !data.brand || !data.modelName || !data.sellingPrice){ toast("SKU, brand, name, price required"); return; }
+  data.discountPercent = data.originalPrice > 0 ? Math.round(((data.originalPrice-data.sellingPrice)/data.originalPrice)*100) : 0;
+  if(id){
+    const idx = DB.products.findIndex(p=>p._id===id);
+    DB.products[idx] = {...DB.products[idx], ...data};
+  } else {
+    data._id = "P" + Date.now();
+    data.createdAt = new Date().toISOString();
+    data.popularity = 50;
+    DB.products.unshift(data);
+  }
+  save(); adminTab("products"); renderProducts(); toast("Product saved");
+}
+function adminDeleteProduct(id){
+  if(!confirm("Permanently delete this product?")) return;
+  DB.products = DB.products.filter(p=>p._id!==id); save(); adminTab("products"); renderProducts(); toast("Deleted");
+}
+function adminUpdateOrder(ref, status){
+  const o = DB.orders.find(x=>x.orderRef===ref); if(!o) return;
+  o.status = status; save(); toast("Order " + status);
+  adminTab("orders");
+}
+function adminViewOrder(ref){
+  const o = DB.orders.find(x=>x.orderRef===ref); if(!o) return;
+  $("#adminOrderDetail").innerHTML = `
+    <div class="co-card">
+      <h3>Order ${esc(o.orderRef)}</h3>
+      <p style="color:var(--muted);margin-bottom:12px">Customer: ${esc(o.customer.fullName)} · +91 ${esc(o.customer.phone)} · ${esc(o.customer.email)}</p>
+      <p style="margin-bottom:12px"><strong>Address:</strong> ${esc(o.address.house)}, ${esc(o.address.street)}${o.address.area?", "+esc(o.address.area):""}, ${esc(o.address.city)}, ${esc(o.address.state)} - ${esc(o.address.pincode)}${o.address.landmark?" · Landmark: "+esc(o.address.landmark):""}</p>
+      <h4 style="margin:12px 0 8px">Items</h4>
+      ${o.items.map(it=>`<div class="summary-item"><img src="${esc(it.image)}"><div class="si-info"><div class="si-name">${esc(it.name)} × ${it.qty}</div><div class="si-price">${fmt(it.unitPrice)} each</div></div></div>`).join("")}
+      <div style="margin-top:14px;font-size:18px;font-weight:700">Total: ${fmt(o.totalAmount)}</div>
+      <div style="margin-top:10px;color:var(--muted);font-size:12px">Payment: ${o.paymentMethod} · ${o.paymentStatus} · Status: ${o.status}</div>
+    </div>`;
+}
+
+/* ---------- ROUTING ---------- */
+function route(){
+  const h = location.hash;
+  if(h === "#/secure-control"){ adminRoute(); return; }
+  showShop();
+}
+
+/* ---------- ANIMATIONS ---------- */
+function initAnimations(){
+  if(!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+  // Lenis
+  if(window.Lenis){
+    const lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+    function raf(t){ lenis.raf(t); requestAnimationFrame(raf); }
+    requestAnimationFrame(raf);
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(time => lenis.raf(time*1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  // Hero reveal
+  gsap.from(".hero h1", { y:40, opacity:0, duration:1, ease:"power3.out" });
+  gsap.from(".hero p, .hero-eyebrow, .hero-cta", { y:20, opacity:0, duration:.9, stagger:.12, delay:.2 });
+  gsap.from(".phone-float", { scale:.8, opacity:0, duration:1, stagger:.15, delay:.4, ease:"back.out(1.5)" });
+}
+
+/* ---------- INIT ---------- */
+window.addEventListener("DOMContentLoaded", () => {
+  lucide.createIcons();
+  renderAccountBtn();
+  renderCart();
+  renderWishBadge();
+  renderHero();
+  renderProducts();
+  // Loader
+  setTimeout(()=>{ $("#loader").classList.add("done"); }, 1600);
+  // Sticky nav
+  window.addEventListener("scroll", ()=>{
+    $("#nav").classList.toggle("scrolled", window.scrollY > 30);
+  });
+  // Close mobile nav on outer click
+  document.addEventListener("click", (e)=>{
+    const nl = $("#navLinks");
+    if(nl && nl.classList.contains("open") && !e.target.closest(".nav")) nl.classList.remove("open");
+  });
+  window.addEventListener("hashchange", route);
+  route();
+  setTimeout(initAnimations, 200);
+});
+window.closeMobileNav = ()=> $("#navLinks")?.classList.remove("open");
+</script>
+</body>
+</html>
